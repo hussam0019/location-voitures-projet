@@ -6,8 +6,6 @@
   <title>Catalogue des véhicules — AutoLoc</title>
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/catalogue.css">
-  <script src="../js/main.js" defer></script>
-  <script src="../js/catalogue-filter.js" defer></script>
 </head>
 <body>
   <header class="navbar" id="main-navbar">
@@ -23,7 +21,7 @@
         <a href="index.html">Accueil</a>
         <a href="catalogue.html" class="active">Catalogue</a>
         <a href="my-rentals.html">Mes locations</a>
-        <a href="admin-dashboard.html">Administration</a>
+        <a href="admin-dashboard.html">Devenir propriétaire</a>
       </nav>
 
       <div class="nav-actions">
@@ -40,7 +38,7 @@
   <section class="page-banner">
     <div class="container">
       <h1>Catalogue des véhicules</h1>
-      <p>Filtrez par dates, marque, catégorie, carburant ou tarif journalier pour trouver le véhicule disponible.</p>
+      <p>Parcourez les voitures proposées par nos membres et réservez en quelques clics.</p>
     </div>
   </section>
 
@@ -50,7 +48,7 @@
       <aside class="filters-panel" aria-label="Filtres de recherche">
         <div class="filters-header">
           <h2>Filtres</h2>
-          <button type="reset" form="catalogue-filters-form" class="filters-reset" id="reset-filters-btn">Réinitialiser</button>
+          <button type="reset" form="catalogue-filters-form" class="filters-reset">Réinitialiser</button>
         </div>
 
         <form id="catalogue-filters-form" class="filters-form">
@@ -80,11 +78,11 @@
             <label for="filter-brand" class="form-label">Marque</label>
             <select id="filter-brand" name="brand" class="form-control">
               <option value="">Toutes</option>
-              <option value="renault">Renault</option>
-              <option value="dacia">Dacia</option>
-              <option value="peugeot">Peugeot</option>
-              <option value="toyota">Toyota</option>
-              <option value="mercedes">Mercedes-Benz</option>
+              <option value="Renault">Renault</option>
+              <option value="Dacia">Dacia</option>
+              <option value="Peugeot">Peugeot</option>
+              <option value="Toyota">Toyota</option>
+              <option value="Mercedes-Benz">Mercedes-Benz</option>
             </select>
           </div>
 
@@ -120,7 +118,7 @@
       <!-- Results Area -->
       <section aria-label="Liste des véhicules">
         <div class="catalogue-toolbar">
-          <p class="results-count"><strong id="vehicles-count">6</strong> véhicules disponibles</p>
+          <p class="results-count"><strong>6</strong> véhicules disponibles</p>
           <select id="sort-vehicles" class="form-control sort-select" aria-label="Trier par">
             <option value="price_asc">Prix : croissant</option>
             <option value="price_desc">Prix : décroissant</option>
@@ -128,7 +126,7 @@
           </select>
         </div>
 
-        <div class="vehicles-grid" id="vehicles-grid">
+        <div class="vehicles-grid">
           <article class="vehicle-card">
             <div class="vehicle-thumb">
               <span class="vehicle-category-tag">Économique</span>
@@ -140,7 +138,7 @@
             </div>
             <div class="vehicle-body">
               <h3 class="vehicle-title">Renault Clio 5</h3>
-              <p class="vehicle-brand">Renault • 2024</p>
+              <p class="vehicle-brand">Renault • 2024 • Par Amine</p>
               <div class="vehicle-specs">
                 <span class="spec-item">Diesel</span>
                 <span class="spec-item">Manuelle</span>
@@ -168,7 +166,7 @@
             </div>
             <div class="vehicle-body">
               <h3 class="vehicle-title">Dacia Duster</h3>
-              <p class="vehicle-brand">Dacia • 2024</p>
+              <p class="vehicle-brand">Dacia • 2024 • Par Salma</p>
               <div class="vehicle-specs">
                 <span class="spec-item">Diesel</span>
                 <span class="spec-item">Automatique</span>
@@ -196,7 +194,7 @@
             </div>
             <div class="vehicle-body">
               <h3 class="vehicle-title">Peugeot 508</h3>
-              <p class="vehicle-brand">Peugeot • 2025</p>
+              <p class="vehicle-brand">Peugeot • 2025 • Par Salma</p>
               <div class="vehicle-specs">
                 <span class="spec-item">Hybride</span>
                 <span class="spec-item">Automatique</span>
@@ -224,7 +222,7 @@
             </div>
             <div class="vehicle-body">
               <h3 class="vehicle-title">Toyota Yaris Hybride</h3>
-              <p class="vehicle-brand">Toyota • 2024</p>
+              <p class="vehicle-brand">Toyota • 2024 • Par Amine</p>
               <div class="vehicle-specs">
                 <span class="spec-item">Hybride</span>
                 <span class="spec-item">Automatique</span>
@@ -252,7 +250,7 @@
             </div>
             <div class="vehicle-body">
               <h3 class="vehicle-title">Renault Kangoo Express</h3>
-              <p class="vehicle-brand">Renault • 2023</p>
+              <p class="vehicle-brand">Renault • 2023 • Par Salma</p>
               <div class="vehicle-specs">
                 <span class="spec-item">Diesel</span>
                 <span class="spec-item">Manuelle</span>
@@ -280,7 +278,7 @@
             </div>
             <div class="vehicle-body">
               <h3 class="vehicle-title">Mercedes-Benz Classe C</h3>
-              <p class="vehicle-brand">Mercedes-Benz • 2025</p>
+              <p class="vehicle-brand">Mercedes-Benz • 2025 • Par Amine</p>
               <div class="vehicle-specs">
                 <span class="spec-item">Essence</span>
                 <span class="spec-item">Automatique</span>

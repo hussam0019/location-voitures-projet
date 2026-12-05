@@ -6,8 +6,6 @@
   <title>Détails du véhicule — AutoLoc</title>
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/catalogue.css">
-  <script src="../js/main.js" defer></script>
-  <script src="../js/booking-calculator.js" defer></script>
 </head>
 <body>
   <header class="navbar" id="main-navbar">
@@ -23,7 +21,7 @@
         <a href="index.html">Accueil</a>
         <a href="catalogue.html" class="active">Catalogue</a>
         <a href="my-rentals.html">Mes locations</a>
-        <a href="admin-dashboard.html">Administration</a>
+        <a href="admin-dashboard.html">Devenir propriétaire</a>
       </nav>
 
       <div class="nav-actions">
@@ -46,6 +44,8 @@
       <span id="breadcrumb-model">Renault Clio 5</span>
     </nav>
 
+    <div id="booking-error" class="alert alert-danger" role="alert" style="display: none;"></div>
+
     <div class="details-layout">
       <!-- Left Column: Gallery, Specs, Reviews -->
       <div>
@@ -53,7 +53,7 @@
           <div class="details-main-img">
             <div class="vehicle-thumb-placeholder">
               <svg width="88" height="88" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
-              <span>Photo principale du véhicule</span>
+              <span id="vehicle-img-label">Photo principale du véhicule</span>
             </div>
           </div>
         </div>
@@ -63,35 +63,35 @@
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;">
               <div>
                 <h1 id="vehicle-title">Renault Clio 5</h1>
-                <p class="vehicle-brand" style="margin-bottom: 0;">Renault • Catégorie Économique • Agence Marrakech Guéliz</p>
+                <p class="vehicle-brand" id="vehicle-subtitle" style="margin-bottom: 0;">Renault • Économique • Propriétaire : Amine</p>
               </div>
-              <span class="badge badge-success">Disponible</span>
+              <span class="badge badge-success" id="vehicle-status">Disponible</span>
             </div>
 
             <div class="details-specs-grid">
               <div class="spec-box">
                 <div class="spec-box-label">Carburant</div>
-                <div class="spec-box-value">Diesel</div>
+                <div class="spec-box-value" id="spec-fuel">Diesel</div>
               </div>
               <div class="spec-box">
                 <div class="spec-box-label">Transmission</div>
-                <div class="spec-box-value">Manuelle</div>
+                <div class="spec-box-value" id="spec-transmission">Manuelle</div>
               </div>
               <div class="spec-box">
                 <div class="spec-box-label">Places</div>
-                <div class="spec-box-value">5 places</div>
+                <div class="spec-box-value" id="spec-seats">5 places</div>
               </div>
               <div class="spec-box">
                 <div class="spec-box-label">Année</div>
-                <div class="spec-box-value">2024</div>
+                <div class="spec-box-value" id="spec-year">2024</div>
               </div>
               <div class="spec-box">
                 <div class="spec-box-label">Kilométrage</div>
-                <div class="spec-box-value">24 000 km</div>
+                <div class="spec-box-value" id="spec-mileage">24 000 km</div>
               </div>
               <div class="spec-box">
                 <div class="spec-box-label">Immatriculation</div>
-                <div class="spec-box-value">12345-A-26</div>
+                <div class="spec-box-value" id="spec-plate">12345-A-26</div>
               </div>
             </div>
           </div>
@@ -101,24 +101,17 @@
         <section class="card reviews-section" aria-label="Avis clients">
           <div class="card-body">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
-              <h2>Avis clients</h2>
-              <span class="review-stars">★ 4.8 / 5 (12 avis)</span>
+              <h2>Avis des locataires</h2>
+              <span class="review-stars">★ 4.8 / 5</span>
             </div>
-
-            <div class="review-item">
-              <div class="review-header">
-                <strong>Salma B.</strong>
-                <span class="review-stars">★★★★★</span>
+            <div id="reviews-list">
+              <div class="review-item">
+                <div class="review-header">
+                  <strong>Salma B.</strong>
+                  <span class="review-stars">★★★★★</span>
+                </div>
+                <p style="color: var(--color-text-secondary); font-size: 0.9375rem;">Voiture très propre, propriétaire ponctuel et prise en charge rapide.</p>
               </div>
-              <p style="color: var(--color-text-secondary); font-size: 0.9375rem;">Voiture très propre, économique sur route et prise en charge rapide à l'agence de Marrakech.</p>
-            </div>
-
-            <div class="review-item">
-              <div class="review-header">
-                <strong>Youssef E.</strong>
-                <span class="review-stars">★★★★☆</span>
-              </div>
-              <p style="color: var(--color-text-secondary); font-size: 0.9375rem;">Confortable pour un week-end à Essaouira, aucun souci mécanique.</p>
             </div>
           </div>
         </section>
@@ -135,7 +128,7 @@
         </div>
 
         <form action="../php/rentals/create.php" method="POST" id="booking-form">
-          <input type="hidden" name="vehicle_id" value="1">
+          <input type="hidden" name="vehicle_id" id="booking-vehicle-id" value="1">
 
           <div class="form-group" style="margin-bottom: 1rem;">
             <label for="start_date" class="form-label">Date de début</label>
@@ -202,9 +195,9 @@
             </div>
           </div>
 
-          <button type="submit" class="btn btn-primary btn-lg btn-block">Confirmer la réservation</button>
+          <button type="submit" class="btn btn-primary btn-lg btn-block" id="submit-booking-btn">Confirmer la réservation</button>
           <p style="font-size: 0.8rem; color: var(--color-text-muted); text-align: center; margin-top: 0.75rem;">
-            Le montant définitif et la disponibilité sont vérifiés côté serveur.
+            Vous ne pouvez pas réserver votre propre véhicule.
           </p>
         </form>
       </aside>

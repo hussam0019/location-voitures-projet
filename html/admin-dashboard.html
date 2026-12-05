@@ -3,11 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Administration — AutoLoc</title>
+  <title>Mes voitures — Espace Propriétaire AutoLoc</title>
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/admin.css">
-  <script src="../js/main.js" defer></script>
-  <script src="../js/admin.js" defer></script>
 </head>
 <body>
   <div class="admin-layout">
@@ -20,12 +18,13 @@
         Auto<span>Loc</span>
       </a>
 
-      <nav class="admin-nav" aria-label="Menu administration">
+      <nav class="admin-nav" aria-label="Menu propriétaire">
         <a href="#kpis" class="active">Tableau de bord</a>
-        <a href="#rentals-section">Réservations</a>
-        <a href="#vehicles-section">Parc automobile</a>
-        <a href="#add-vehicle-section">Ajouter un véhicule</a>
-        <a href="index.html">Voir le site public</a>
+        <a href="#rentals-section">Demandes reçues</a>
+        <a href="#vehicles-section">Mes voitures</a>
+        <a href="#add-vehicle-section">Ajouter une voiture</a>
+        <a href="catalogue.html">Louer une voiture</a>
+        <a href="my-rentals.html">Mes locations</a>
       </nav>
 
       <div class="admin-sidebar-footer">
@@ -33,45 +32,48 @@
       </div>
     </aside>
 
-    <!-- Main Admin Area -->
+    <!-- Main Owner Area -->
     <div class="admin-main">
       <header class="admin-topbar">
-        <h1>Tableau de bord Administrateur</h1>
-        <div class="admin-user-pill">
-          <span class="badge badge-info">Admin</span>
-          <span>Gestionnaire Flotte</span>
+        <h1>Gestion de mes voitures</h1>
+        <div style="display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap;">
+          <a href="catalogue.html" class="btn btn-outline btn-sm">Passer en mode Client</a>
+          <div class="admin-user-pill">
+            <span class="badge badge-info">Mode Propriétaire</span>
+            <span>Amine El Mansouri</span>
+          </div>
         </div>
       </header>
 
       <main class="admin-content">
         <!-- KPI Cards -->
-        <section class="kpi-grid" id="kpis" aria-label="Indicateurs clés">
+        <section class="kpi-grid" id="kpis" aria-label="Indicateurs de mes voitures">
           <div class="kpi-card">
-            <div class="kpi-label">Revenus du mois</div>
-            <div class="kpi-value">48 650 DH</div>
-            <div class="kpi-trend">+14% vs mois dernier</div>
+            <div class="kpi-label">Revenus de mes voitures</div>
+            <div class="kpi-value">8 450 DH</div>
+            <div class="kpi-trend">+14% ce mois-ci</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">Réservations actives</div>
-            <div class="kpi-value">18</div>
-            <div class="kpi-trend">4 en attente de validation</div>
+            <div class="kpi-label">Demandes en attente</div>
+            <div class="kpi-value">2</div>
+            <div class="kpi-trend">À valider ou refuser</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">Véhicules disponibles</div>
-            <div class="kpi-value">14 / 22</div>
-            <div class="kpi-trend">2 en maintenance</div>
+            <div class="kpi-label">Mes voitures publiées</div>
+            <div class="kpi-value">3</div>
+            <div class="kpi-trend">Visibles dans le catalogue</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">Taux d'occupation</div>
-            <div class="kpi-value">72%</div>
-            <div class="kpi-trend">Objectif : 75%</div>
+            <div class="kpi-label">Locations actives</div>
+            <div class="kpi-value">1</div>
+            <div class="kpi-trend">Actuellement sur la route</div>
           </div>
         </section>
 
-        <!-- Reservations Management -->
+        <!-- Incoming Reservations on Owner's Cars -->
         <section class="admin-panel" id="rentals-section">
           <div class="admin-panel-header">
-            <h2>Gestion des réservations</h2>
+            <h2>Demandes reçues sur mes voitures</h2>
             <span class="badge badge-warning">Actions rapides</span>
           </div>
           <div class="table-responsive">
@@ -79,8 +81,8 @@
               <thead>
                 <tr>
                   <th>ID</th>
-                  <th>Client</th>
-                  <th>Véhicule</th>
+                  <th>Locataire</th>
+                  <th>Ma voiture</th>
                   <th>Dates</th>
                   <th>Montant</th>
                   <th>Statut</th>
@@ -91,36 +93,36 @@
                 <tr>
                   <td>#1045</td>
                   <td>Karim Benali</td>
-                  <td>Dacia Duster</td>
+                  <td>Renault Clio 5</td>
                   <td>10/12 &rarr; 14/12</td>
-                  <td>1 800 DH</td>
+                  <td>1 120 DH</td>
                   <td><span class="badge badge-warning">En attente</span></td>
                   <td>
                     <div class="action-group">
-                      <button type="button" class="btn btn-primary btn-sm" data-rental-id="1045" data-action="confirmed">Valider</button>
-                      <button type="button" class="btn btn-danger btn-sm" data-rental-id="1045" data-action="cancelled">Annuler</button>
+                      <button type="button" class="btn btn-primary btn-sm">Valider</button>
+                      <button type="button" class="btn btn-danger btn-sm">Refuser</button>
                     </div>
                   </td>
                 </tr>
                 <tr>
                   <td>#1042</td>
                   <td>Salma Berrada</td>
-                  <td>Peugeot 508</td>
+                  <td>Toyota Yaris Hybride</td>
                   <td>05/12 &rarr; 09/12</td>
-                  <td>2 480 DH</td>
+                  <td>1 360 DH</td>
                   <td><span class="badge badge-info">En cours</span></td>
                   <td>
                     <div class="action-group">
-                      <button type="button" class="btn btn-outline btn-sm" data-rental-id="1042" data-action="completed">Clôturer</button>
+                      <button type="button" class="btn btn-outline btn-sm">Clôturer</button>
                     </div>
                   </td>
                 </tr>
                 <tr>
                   <td>#1039</td>
                   <td>Youssef El Amrani</td>
-                  <td>Renault Clio 5</td>
+                  <td>Mercedes-Benz Classe C</td>
                   <td>01/12 &rarr; 04/12</td>
-                  <td>840 DH</td>
+                  <td>3 150 DH</td>
                   <td><span class="badge badge-success">Terminée</span></td>
                   <td>
                     <span style="font-size: 0.85rem; color: var(--color-text-muted);">Archivée</span>
@@ -131,11 +133,11 @@
           </div>
         </section>
 
-        <!-- Fleet Management -->
+        <!-- Owner's Fleet Management -->
         <section class="admin-panel" id="vehicles-section">
           <div class="admin-panel-header">
-            <h2>Parc automobile</h2>
-            <a href="#add-vehicle-section" class="btn btn-primary btn-sm">+ Ajouter un véhicule</a>
+            <h2>Mes véhicules publiés</h2>
+            <a href="#add-vehicle-section" class="btn btn-primary btn-sm">+ Ajouter une voiture</a>
           </div>
           <div class="table-responsive">
             <table class="data-table">
@@ -164,10 +166,10 @@
                   </td>
                 </tr>
                 <tr>
-                  <td>67890-B-26</td>
-                  <td><strong>Dacia Duster</strong> (2024)</td>
-                  <td>SUV</td>
-                  <td>450 DH</td>
+                  <td>77889-E-26</td>
+                  <td><strong>Toyota Yaris Hybride</strong> (2024)</td>
+                  <td>Économique</td>
+                  <td>340 DH</td>
                   <td><span class="badge badge-info">Loué</span></td>
                   <td>
                     <div class="action-group">
@@ -177,11 +179,11 @@
                   </td>
                 </tr>
                 <tr>
-                  <td>11223-H-01</td>
-                  <td><strong>Renault Kangoo</strong> (2023)</td>
-                  <td>Utilitaire</td>
-                  <td>480 DH</td>
-                  <td><span class="badge badge-warning">Maintenance</span></td>
+                  <td>99001-K-26</td>
+                  <td><strong>Mercedes-Benz Classe C</strong> (2025)</td>
+                  <td>Luxe</td>
+                  <td>1 050 DH</td>
+                  <td><span class="badge badge-success">Disponible</span></td>
                   <td>
                     <div class="action-group">
                       <button type="button" class="btn btn-outline btn-sm">Modifier</button>
@@ -197,30 +199,30 @@
         <!-- Add Vehicle Form -->
         <section class="admin-panel" id="add-vehicle-section">
           <div class="admin-panel-header">
-            <h2>Ajouter un nouveau véhicule</h2>
+            <h2>Ajouter une de mes voitures</h2>
           </div>
-          <form action="../php/admin/vehicles-crud.php" method="POST" enctype="multipart/form-data" class="admin-form-grid">
+          <form action="../php/admin/vehicles-crud.php" method="POST" class="admin-form-grid">
             <input type="hidden" name="action" value="create">
 
             <div class="form-group">
               <label for="v-brand" class="form-label">Marque</label>
-              <select id="v-brand" name="brand_id" class="form-control" required>
-                <option value="1">Renault</option>
-                <option value="2">Dacia</option>
-                <option value="3">Peugeot</option>
-                <option value="4">Toyota</option>
-                <option value="5">Mercedes-Benz</option>
+              <select id="v-brand" name="brand" class="form-control" required>
+                <option value="Renault">Renault</option>
+                <option value="Dacia">Dacia</option>
+                <option value="Peugeot">Peugeot</option>
+                <option value="Toyota">Toyota</option>
+                <option value="Mercedes-Benz">Mercedes-Benz</option>
               </select>
             </div>
 
             <div class="form-group">
               <label for="v-category" class="form-label">Catégorie</label>
-              <select id="v-category" name="category_id" class="form-control" required>
-                <option value="1">Économique</option>
-                <option value="2">Berline</option>
-                <option value="3">SUV</option>
-                <option value="4">Utilitaire</option>
-                <option value="5">Luxe</option>
+              <select id="v-category" name="category" class="form-control" required>
+                <option value="economique">Économique</option>
+                <option value="berline">Berline</option>
+                <option value="suv">SUV</option>
+                <option value="utilitaire">Utilitaire</option>
+                <option value="luxe">Luxe</option>
               </select>
             </div>
 
@@ -263,12 +265,12 @@
             </div>
 
             <div class="form-group">
-              <label for="v-image" class="form-label">Photo du véhicule</label>
-              <input type="file" id="v-image" name="image" class="form-control" accept="image/*">
+              <label for="v-seats" class="form-label">Places</label>
+              <input type="number" id="v-seats" name="seats_count" class="form-control" value="5" min="2" max="9" required>
             </div>
 
             <div style="grid-column: 1 / -1; display: flex; justify-content: flex-end;">
-              <button type="submit" class="btn btn-primary">Enregistrer le véhicule</button>
+              <button type="submit" class="btn btn-primary">Publier ma voiture</button>
             </div>
           </form>
         </section>

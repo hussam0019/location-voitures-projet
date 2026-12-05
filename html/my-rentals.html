@@ -6,7 +6,6 @@
   <title>Mes locations — AutoLoc</title>
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/catalogue.css">
-  <script src="../js/main.js" defer></script>
 </head>
 <body>
   <header class="navbar" id="main-navbar">
@@ -22,7 +21,7 @@
         <a href="index.html">Accueil</a>
         <a href="catalogue.html">Catalogue</a>
         <a href="my-rentals.html" class="active">Mes locations</a>
-        <a href="admin-dashboard.html">Administration</a>
+        <a href="admin-dashboard.html">Devenir propriétaire</a>
       </nav>
 
       <div class="nav-actions">
@@ -37,21 +36,32 @@
 
   <section class="page-banner">
     <div class="container">
-      <h1>Espace Client — Mes locations</h1>
-      <p>Consultez l'état de vos réservations, téléchargez vos reçus et évaluez vos trajets terminés.</p>
+      <h1>Mes locations (Espace Client)</h1>
+      <p>Suivez vos réservations en cours ou activez le mode propriétaire pour louer vos propres voitures.</p>
     </div>
   </section>
 
   <main class="container" style="padding: 2.5rem 1.25rem 4rem;">
+    <!-- Switch to Owner / Become Admin of Own Cars (inDrive-style) -->
+    <section class="card" style="margin-bottom: 2rem; border-color: var(--color-accent); background-color: var(--color-accent-soft);">
+      <div class="card-body" style="display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap;">
+        <div>
+          <span class="badge badge-info" style="margin-bottom: 0.45rem;">Mode Client actif</span>
+          <h2 style="font-size: 1.2rem; margin-bottom: 0.25rem;">Vous avez une voiture à louer ?</h2>
+          <p style="font-size: 0.925rem; color: var(--color-text-secondary);">Activez l'espace propriétaire à tout moment pour publier vos véhicules et gérer vos demandes.</p>
+        </div>
+        <a href="admin-dashboard.html" class="btn btn-primary">Devenir propriétaire / Gérer mes voitures</a>
+      </div>
+    </section>
     <!-- Rentals History Table -->
     <section class="card" style="margin-bottom: 2rem;">
       <div class="card-body">
         <div class="section-header" style="margin-bottom: 1.25rem;">
           <div>
-            <h2 style="font-size: 1.25rem;">Historique des réservations</h2>
-            <p style="font-size: 0.9rem; color: var(--color-text-secondary);">Suivi en temps réel de vos demandes et contrats.</p>
+            <h2 style="font-size: 1.25rem;">Historique de mes réservations</h2>
+            <p style="font-size: 0.9rem; color: var(--color-text-secondary);">Réservations effectuées sur les voitures des autres propriétaires.</p>
           </div>
-          <a href="catalogue.html" class="btn btn-primary btn-sm">+ Nouvelle réservation</a>
+          <a href="catalogue.html" class="btn btn-primary btn-sm">+ Louer une voiture</a>
         </div>
 
         <div class="table-responsive">
@@ -69,22 +79,20 @@
             <tbody>
               <tr>
                 <td>#LOC-1042</td>
-                <td><strong>Dacia Duster</strong><br><span style="font-size: 0.8rem; color: var(--color-text-muted);">GPS + Assurance</span></td>
+                <td><strong>Dacia Duster</strong><br><span style="font-size: 0.8rem; color: var(--color-text-muted);">Propriétaire : Salma • GPS + Assurance</span></td>
                 <td>12/12/2026 &rarr; 15/12/2026<br><span style="font-size: 0.8rem; color: var(--color-text-muted);">3 jours</span></td>
                 <td><strong>1 740 DH</strong></td>
                 <td><span class="badge badge-success">Confirmée</span></td>
                 <td>
-                  <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;">
-                    <a href="#" class="btn btn-outline btn-sm">Reçu PDF</a>
-                  </div>
+                  <a href="#" class="btn btn-outline btn-sm">Reçu PDF</a>
                 </td>
               </tr>
 
               <tr>
                 <td>#LOC-1028</td>
-                <td><strong>Renault Clio 5</strong><br><span style="font-size: 0.8rem; color: var(--color-text-muted);">Sans option</span></td>
+                <td><strong>Peugeot 508</strong><br><span style="font-size: 0.8rem; color: var(--color-text-muted);">Propriétaire : Salma • Sans option</span></td>
                 <td>20/11/2026 &rarr; 24/11/2026<br><span style="font-size: 0.8rem; color: var(--color-text-muted);">4 jours</span></td>
-                <td><strong>1 120 DH</strong></td>
+                <td><strong>2 480 DH</strong></td>
                 <td><span class="badge badge-info">Terminée</span></td>
                 <td>
                   <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;">
@@ -96,9 +104,9 @@
 
               <tr>
                 <td>#LOC-1015</td>
-                <td><strong>Peugeot 508</strong><br><span style="font-size: 0.8rem; color: var(--color-text-muted);">Siège bébé</span></td>
+                <td><strong>Renault Kangoo Express</strong><br><span style="font-size: 0.8rem; color: var(--color-text-muted);">Propriétaire : Salma • Siège bébé</span></td>
                 <td>02/11/2026 &rarr; 03/11/2026<br><span style="font-size: 0.8rem; color: var(--color-text-muted);">1 jour</span></td>
-                <td><strong>655 DH</strong></td>
+                <td><strong>515 DH</strong></td>
                 <td><span class="badge badge-warning">En attente</span></td>
                 <td>
                   <button type="button" class="btn btn-danger btn-sm">Annuler</button>
@@ -110,7 +118,7 @@
       </div>
     </section>
 
-    <!-- Review Form (Règle d'inclusion : uniquement après location terminée) -->
+    <!-- Review Form -->
     <section class="card" id="leave-review">
       <div class="card-body">
         <h2 style="font-size: 1.25rem; margin-bottom: 0.35rem;">Laisser un avis</h2>
@@ -123,7 +131,7 @@
             <div class="form-group">
               <label for="review-vehicle" class="form-label">Véhicule restitué</label>
               <select id="review-vehicle" name="vehicle_id" class="form-control" required>
-                <option value="1">Renault Clio 5 (#LOC-1028)</option>
+                <option value="3">Peugeot 508 (#LOC-1028)</option>
               </select>
             </div>
             <div class="form-group">
@@ -154,7 +162,7 @@
   <footer class="footer">
     <div class="container">
       <div class="footer-bottom" style="border-top: none; padding-top: 0;">
-        <span>&copy; 2026 AutoLoc — Espace Client.</span>
+        <span>&copy; 2026 AutoLoc — Espace Membre.</span>
         <span>Support : contact@autoloc.ma</span>
       </div>
     </div>
