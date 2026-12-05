@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administration — AutoLoc</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <script src="../js/main.js" defer></script>
+  <script src="../js/admin.js" defer></script>
+</head>
+<body>
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+        </span>
+        Auto<span>Loc</span>
+      </a>
+
+      <nav class="admin-nav" aria-label="Menu administration">
+        <a href="#kpis" class="active">Tableau de bord</a>
+        <a href="#rentals-section">Réservations</a>
+        <a href="#vehicles-section">Parc automobile</a>
+        <a href="#add-vehicle-section">Ajouter un véhicule</a>
+        <a href="index.html">Voir le site public</a>
+      </nav>
+
+      <div class="admin-sidebar-footer">
+        <a href="../php/auth/logout.php" class="btn btn-outline btn-sm btn-block" style="color: #ffffff; border-color: rgba(255,255,255,0.25);">Déconnexion</a>
+      </div>
+    </aside>
+
+    <!-- Main Admin Area -->
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <h1>Tableau de bord Administrateur</h1>
+        <div class="admin-user-pill">
+          <span class="badge badge-info">Admin</span>
+          <span>Gestionnaire Flotte</span>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <!-- KPI Cards -->
+        <section class="kpi-grid" id="kpis" aria-label="Indicateurs clés">
+          <div class="kpi-card">
+            <div class="kpi-label">Revenus du mois</div>
+            <div class="kpi-value">48 650 DH</div>
+            <div class="kpi-trend">+14% vs mois dernier</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Réservations actives</div>
+            <div class="kpi-value">18</div>
+            <div class="kpi-trend">4 en attente de validation</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Véhicules disponibles</div>
+            <div class="kpi-value">14 / 22</div>
+            <div class="kpi-trend">2 en maintenance</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Taux d'occupation</div>
+            <div class="kpi-value">72%</div>
+            <div class="kpi-trend">Objectif : 75%</div>
+          </div>
+        </section>
+
+        <!-- Reservations Management -->
+        <section class="admin-panel" id="rentals-section">
+          <div class="admin-panel-header">
+            <h2>Gestion des réservations</h2>
+            <span class="badge badge-warning">Actions rapides</span>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Client</th>
+                  <th>Véhicule</th>
+                  <th>Dates</th>
+                  <th>Montant</th>
+                  <th>Statut</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>#1045</td>
+                  <td>Karim Benali</td>
+                  <td>Dacia Duster</td>
+                  <td>10/12 &rarr; 14/12</td>
+                  <td>1 800 DH</td>
+                  <td><span class="badge badge-warning">En attente</span></td>
+                  <td>
+                    <div class="action-group">
+                      <button type="button" class="btn btn-primary btn-sm" data-rental-id="1045" data-action="confirmed">Valider</button>
+                      <button type="button" class="btn btn-danger btn-sm" data-rental-id="1045" data-action="cancelled">Annuler</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>#1042</td>
+                  <td>Salma Berrada</td>
+                  <td>Peugeot 508</td>
+                  <td>05/12 &rarr; 09/12</td>
+                  <td>2 480 DH</td>
+                  <td><span class="badge badge-info">En cours</span></td>
+                  <td>
+                    <div class="action-group">
+                      <button type="button" class="btn btn-outline btn-sm" data-rental-id="1042" data-action="completed">Clôturer</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>#1039</td>
+                  <td>Youssef El Amrani</td>
+                  <td>Renault Clio 5</td>
+                  <td>01/12 &rarr; 04/12</td>
+                  <td>840 DH</td>
+                  <td><span class="badge badge-success">Terminée</span></td>
+                  <td>
+                    <span style="font-size: 0.85rem; color: var(--color-text-muted);">Archivée</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Fleet Management -->
+        <section class="admin-panel" id="vehicles-section">
+          <div class="admin-panel-header">
+            <h2>Parc automobile</h2>
+            <a href="#add-vehicle-section" class="btn btn-primary btn-sm">+ Ajouter un véhicule</a>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Immatriculation</th>
+                  <th>Modèle</th>
+                  <th>Catégorie</th>
+                  <th>Tarif / jour</th>
+                  <th>État</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>12345-A-26</td>
+                  <td><strong>Renault Clio 5</strong> (2024)</td>
+                  <td>Économique</td>
+                  <td>280 DH</td>
+                  <td><span class="badge badge-success">Disponible</span></td>
+                  <td>
+                    <div class="action-group">
+                      <button type="button" class="btn btn-outline btn-sm">Modifier</button>
+                      <button type="button" class="btn btn-danger btn-sm">Supprimer</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>67890-B-26</td>
+                  <td><strong>Dacia Duster</strong> (2024)</td>
+                  <td>SUV</td>
+                  <td>450 DH</td>
+                  <td><span class="badge badge-info">Loué</span></td>
+                  <td>
+                    <div class="action-group">
+                      <button type="button" class="btn btn-outline btn-sm">Modifier</button>
+                      <button type="button" class="btn btn-danger btn-sm">Supprimer</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>11223-H-01</td>
+                  <td><strong>Renault Kangoo</strong> (2023)</td>
+                  <td>Utilitaire</td>
+                  <td>480 DH</td>
+                  <td><span class="badge badge-warning">Maintenance</span></td>
+                  <td>
+                    <div class="action-group">
+                      <button type="button" class="btn btn-outline btn-sm">Modifier</button>
+                      <button type="button" class="btn btn-danger btn-sm">Supprimer</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Add Vehicle Form -->
+        <section class="admin-panel" id="add-vehicle-section">
+          <div class="admin-panel-header">
+            <h2>Ajouter un nouveau véhicule</h2>
+          </div>
+          <form action="../php/admin/vehicles-crud.php" method="POST" enctype="multipart/form-data" class="admin-form-grid">
+            <input type="hidden" name="action" value="create">
+
+            <div class="form-group">
+              <label for="v-brand" class="form-label">Marque</label>
+              <select id="v-brand" name="brand_id" class="form-control" required>
+                <option value="1">Renault</option>
+                <option value="2">Dacia</option>
+                <option value="3">Peugeot</option>
+                <option value="4">Toyota</option>
+                <option value="5">Mercedes-Benz</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="v-category" class="form-label">Catégorie</label>
+              <select id="v-category" name="category_id" class="form-control" required>
+                <option value="1">Économique</option>
+                <option value="2">Berline</option>
+                <option value="3">SUV</option>
+                <option value="4">Utilitaire</option>
+                <option value="5">Luxe</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="v-model" class="form-label">Modèle</label>
+              <input type="text" id="v-model" name="model" class="form-control" placeholder="Ex : Clio 5" required>
+            </div>
+
+            <div class="form-group">
+              <label for="v-plate" class="form-label">Immatriculation</label>
+              <input type="text" id="v-plate" name="registration_plate" class="form-control" placeholder="12345-A-26" required>
+            </div>
+
+            <div class="form-group">
+              <label for="v-year" class="form-label">Année</label>
+              <input type="number" id="v-year" name="year" class="form-control" value="2025" min="2015" max="2027" required>
+            </div>
+
+            <div class="form-group">
+              <label for="v-price" class="form-label">Tarif journalier (DH)</label>
+              <input type="number" id="v-price" name="daily_price" class="form-control" placeholder="300" min="100" required>
+            </div>
+
+            <div class="form-group">
+              <label for="v-fuel" class="form-label">Carburant</label>
+              <select id="v-fuel" name="fuel_type" class="form-control" required>
+                <option value="diesel">Diesel</option>
+                <option value="essence">Essence</option>
+                <option value="hybride">Hybride</option>
+                <option value="electrique">Électrique</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="v-trans" class="form-label">Transmission</label>
+              <select id="v-trans" name="transmission" class="form-control" required>
+                <option value="manuelle">Manuelle</option>
+                <option value="automatique">Automatique</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="v-image" class="form-label">Photo du véhicule</label>
+              <input type="file" id="v-image" name="image" class="form-control" accept="image/*">
+            </div>
+
+            <div style="grid-column: 1 / -1; display: flex; justify-content: flex-end;">
+              <button type="submit" class="btn btn-primary">Enregistrer le véhicule</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

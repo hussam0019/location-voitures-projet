@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Détails du véhicule — AutoLoc</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/catalogue.css">
+  <script src="../js/main.js" defer></script>
+  <script src="../js/booking-calculator.js" defer></script>
+</head>
+<body>
+  <header class="navbar" id="main-navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+        </span>
+        Auto<span>Loc</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="catalogue.html" class="active">Catalogue</a>
+        <a href="my-rentals.html">Mes locations</a>
+        <a href="admin-dashboard.html">Administration</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm">Connexion</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Créer un compte</a>
+      </div>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Ouvrir le menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <a href="index.html">Accueil</a>
+      <span>/</span>
+      <a href="catalogue.html">Catalogue</a>
+      <span>/</span>
+      <span id="breadcrumb-model">Renault Clio 5</span>
+    </nav>
+
+    <div class="details-layout">
+      <!-- Left Column: Gallery, Specs, Reviews -->
+      <div>
+        <div class="details-gallery">
+          <div class="details-main-img">
+            <div class="vehicle-thumb-placeholder">
+              <svg width="88" height="88" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+              <span>Photo principale du véhicule</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;">
+              <div>
+                <h1 id="vehicle-title">Renault Clio 5</h1>
+                <p class="vehicle-brand" style="margin-bottom: 0;">Renault • Catégorie Économique • Agence Marrakech Guéliz</p>
+              </div>
+              <span class="badge badge-success">Disponible</span>
+            </div>
+
+            <div class="details-specs-grid">
+              <div class="spec-box">
+                <div class="spec-box-label">Carburant</div>
+                <div class="spec-box-value">Diesel</div>
+              </div>
+              <div class="spec-box">
+                <div class="spec-box-label">Transmission</div>
+                <div class="spec-box-value">Manuelle</div>
+              </div>
+              <div class="spec-box">
+                <div class="spec-box-label">Places</div>
+                <div class="spec-box-value">5 places</div>
+              </div>
+              <div class="spec-box">
+                <div class="spec-box-label">Année</div>
+                <div class="spec-box-value">2024</div>
+              </div>
+              <div class="spec-box">
+                <div class="spec-box-label">Kilométrage</div>
+                <div class="spec-box-value">24 000 km</div>
+              </div>
+              <div class="spec-box">
+                <div class="spec-box-label">Immatriculation</div>
+                <div class="spec-box-value">12345-A-26</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Client Reviews -->
+        <section class="card reviews-section" aria-label="Avis clients">
+          <div class="card-body">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+              <h2>Avis clients</h2>
+              <span class="review-stars">★ 4.8 / 5 (12 avis)</span>
+            </div>
+
+            <div class="review-item">
+              <div class="review-header">
+                <strong>Salma B.</strong>
+                <span class="review-stars">★★★★★</span>
+              </div>
+              <p style="color: var(--color-text-secondary); font-size: 0.9375rem;">Voiture très propre, économique sur route et prise en charge rapide à l'agence de Marrakech.</p>
+            </div>
+
+            <div class="review-item">
+              <div class="review-header">
+                <strong>Youssef E.</strong>
+                <span class="review-stars">★★★★☆</span>
+              </div>
+              <p style="color: var(--color-text-secondary); font-size: 0.9375rem;">Confortable pour un week-end à Essaouira, aucun souci mécanique.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Booking Form & Price Calculator -->
+      <aside class="booking-card" aria-label="Formulaire de réservation">
+        <div class="booking-price-header">
+          <div>
+            <span class="price-amount" id="daily-price" data-price="280">280 DH</span>
+            <span class="price-period">/ jour</span>
+          </div>
+          <span class="badge badge-info">Caution : 3 000 DH</span>
+        </div>
+
+        <form action="../php/rentals/create.php" method="POST" id="booking-form">
+          <input type="hidden" name="vehicle_id" value="1">
+
+          <div class="form-group" style="margin-bottom: 1rem;">
+            <label for="start_date" class="form-label">Date de début</label>
+            <input type="date" id="start_date" name="start_date" class="form-control" required>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 1rem;">
+            <label for="end_date" class="form-label">Date de fin</label>
+            <input type="date" id="end_date" name="end_date" class="form-control" required>
+          </div>
+
+          <p class="form-label" style="margin-top: 1.15rem;">Options facultatives</p>
+          <div class="booking-options">
+            <label class="option-row">
+              <span class="form-check">
+                <input type="checkbox" name="options[]" value="gps" data-option-price="40">
+                GPS Navigation
+              </span>
+              <span>+40 DH / j</span>
+            </label>
+            <label class="option-row">
+              <span class="form-check">
+                <input type="checkbox" name="options[]" value="baby_seat" data-option-price="35">
+                Siège bébé
+              </span>
+              <span>+35 DH / j</span>
+            </label>
+            <label class="option-row">
+              <span class="form-check">
+                <input type="checkbox" name="options[]" value="extra_driver" data-option-price="50">
+                Conducteur additionnel
+              </span>
+              <span>+50 DH / j</span>
+            </label>
+            <label class="option-row">
+              <span class="form-check">
+                <input type="checkbox" name="options[]" value="full_insurance" data-option-price="90">
+                Assurance tous risques
+              </span>
+              <span>+90 DH / j</span>
+            </label>
+          </div>
+
+          <div class="price-summary">
+            <div class="summary-row">
+              <span>Durée estimée</span>
+              <strong id="summary-days">0 jour(s)</strong>
+            </div>
+            <div class="summary-row">
+              <span>Location véhicule</span>
+              <span id="summary-base">0 DH</span>
+            </div>
+            <div class="summary-row">
+              <span>Options</span>
+              <span id="summary-options">0 DH</span>
+            </div>
+            <div class="summary-row">
+              <span>Caution (remboursable)</span>
+              <span>3 000 DH</span>
+            </div>
+            <div class="summary-total">
+              <span>Total estimé</span>
+              <span id="summary-total">0 DH</span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block">Confirmer la réservation</button>
+          <p style="font-size: 0.8rem; color: var(--color-text-muted); text-align: center; margin-top: 0.75rem;">
+            Le montant définitif et la disponibilité sont vérifiés côté serveur.
+          </p>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <span>&copy; 2026 AutoLoc — Tous droits réservés.</span>
+        <span>Marrakech • Casablanca • Rabat</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

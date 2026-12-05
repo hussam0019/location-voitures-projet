@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoLoc — Location de voitures en ligne</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/catalogue.css">
+  <script src="../js/main.js" defer></script>
+</head>
+<body>
+  <header class="navbar" id="main-navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+        </span>
+        Auto<span>Loc</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="index.html" class="active">Accueil</a>
+        <a href="catalogue.html">Catalogue</a>
+        <a href="my-rentals.html">Mes locations</a>
+        <a href="admin-dashboard.html">Administration</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm">Connexion</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Créer un compte</a>
+      </div>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Ouvrir le menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <span class="hero-badge">Agences à Marrakech, Casablanca &amp; Rabat</span>
+          <h1>Louez la voiture idéale en quelques clics</h1>
+          <p>Des citadines économiques aux SUV spacieux, profitez d'une flotte récente, d'une tarification transparente et d'une réservation instantanée sans surprise.</p>
+          <a href="catalogue.html" class="btn btn-primary btn-lg">Explorer le catalogue</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Search Widget -->
+    <div class="container">
+      <section class="search-widget" aria-label="Recherche rapide de véhicule">
+        <form action="catalogue.html" method="GET" class="search-widget-grid">
+          <div class="form-group">
+            <label for="search-start" class="form-label">Date de départ</label>
+            <input type="date" id="search-start" name="start_date" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="search-end" class="form-label">Date de retour</label>
+            <input type="date" id="search-end" name="end_date" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="search-category" class="form-label">Catégorie</label>
+            <select id="search-category" name="category" class="form-control">
+              <option value="">Toutes les catégories</option>
+              <option value="economique">Économique</option>
+              <option value="berline">Berline</option>
+              <option value="suv">SUV</option>
+              <option value="utilitaire">Utilitaire</option>
+              <option value="luxe">Luxe</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Rechercher</button>
+        </form>
+      </section>
+    </div>
+
+    <!-- Categories -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Nos catégories de véhicules</h2>
+            <p class="section-subtitle">Trouvez le gabarit adapté à votre trajet et à votre budget.</p>
+          </div>
+          <a href="catalogue.html" class="btn btn-outline btn-sm">Voir tout</a>
+        </div>
+
+        <div class="categories-grid">
+          <a href="catalogue.html?category=economique" class="category-card">
+            <div class="category-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14v-5l-2-4H7L5 12v5z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>
+            </div>
+            <h3>Économique</h3>
+            <p>Dès 250 DH / jour</p>
+          </a>
+          <a href="catalogue.html?category=berline" class="category-card">
+            <div class="category-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 16h18v-4l-3-5H6l-3 5v4z"/><circle cx="7" cy="16.5" r="1.5"/><circle cx="17" cy="16.5" r="1.5"/></svg>
+            </div>
+            <h3>Berline</h3>
+            <p>Dès 420 DH / jour</p>
+          </a>
+          <a href="catalogue.html?category=suv" class="category-card">
+            <div class="category-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="8" rx="2"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/></svg>
+            </div>
+            <h3>SUV</h3>
+            <p>Dès 550 DH / jour</p>
+          </a>
+          <a href="catalogue.html?category=utilitaire" class="category-card">
+            <div class="category-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 16h15V6H1v10z"/><path d="M16 10h4l3 3v3h-7v-6z"/><circle cx="5.5" cy="17.5" r="1.5"/><circle cx="18.5" cy="17.5" r="1.5"/></svg>
+            </div>
+            <h3>Utilitaire</h3>
+            <p>Dès 480 DH / jour</p>
+          </a>
+          <a href="catalogue.html?category=luxe" class="category-card">
+            <div class="category-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <h3>Luxe</h3>
+            <p>Dès 950 DH / jour</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Vehicles -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Véhicules vedettes</h2>
+            <p class="section-subtitle">Sélection de nos modèles les plus réservés ce mois-ci.</p>
+          </div>
+          <a href="catalogue.html" class="btn btn-outline btn-sm">Tout le catalogue</a>
+        </div>
+
+        <div class="vehicles-grid">
+          <article class="vehicle-card">
+            <div class="vehicle-thumb">
+              <span class="vehicle-category-tag">Économique</span>
+              <span class="badge badge-success">Disponible</span>
+              <div class="vehicle-thumb-placeholder">
+                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+                <span>Renault Clio 5</span>
+              </div>
+            </div>
+            <div class="vehicle-body">
+              <h3 class="vehicle-title">Renault Clio 5</h3>
+              <p class="vehicle-brand">Renault • 2024</p>
+              <div class="vehicle-specs">
+                <span class="spec-item">Diesel</span>
+                <span class="spec-item">Manuelle</span>
+                <span class="spec-item">5 places</span>
+                <span class="spec-item">Climatisation</span>
+              </div>
+              <div class="vehicle-footer">
+                <div class="vehicle-price">
+                  <span class="price-amount">280 DH</span>
+                  <span class="price-period">par jour</span>
+                </div>
+                <a href="vehicle-details.html?id=1" class="btn btn-primary btn-sm">Réserver</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="vehicle-card">
+            <div class="vehicle-thumb">
+              <span class="vehicle-category-tag">SUV</span>
+              <span class="badge badge-success">Disponible</span>
+              <div class="vehicle-thumb-placeholder">
+                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+                <span>Dacia Duster</span>
+              </div>
+            </div>
+            <div class="vehicle-body">
+              <h3 class="vehicle-title">Dacia Duster</h3>
+              <p class="vehicle-brand">Dacia • 2024</p>
+              <div class="vehicle-specs">
+                <span class="spec-item">Diesel</span>
+                <span class="spec-item">Automatique</span>
+                <span class="spec-item">5 places</span>
+                <span class="spec-item">GPS inclus</span>
+              </div>
+              <div class="vehicle-footer">
+                <div class="vehicle-price">
+                  <span class="price-amount">450 DH</span>
+                  <span class="price-period">par jour</span>
+                </div>
+                <a href="vehicle-details.html?id=2" class="btn btn-primary btn-sm">Réserver</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="vehicle-card">
+            <div class="vehicle-thumb">
+              <span class="vehicle-category-tag">Berline</span>
+              <span class="badge badge-success">Disponible</span>
+              <div class="vehicle-thumb-placeholder">
+                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+                <span>Peugeot 508</span>
+              </div>
+            </div>
+            <div class="vehicle-body">
+              <h3 class="vehicle-title">Peugeot 508</h3>
+              <p class="vehicle-brand">Peugeot • 2025</p>
+              <div class="vehicle-specs">
+                <span class="spec-item">Hybride</span>
+                <span class="spec-item">Automatique</span>
+                <span class="spec-item">5 places</span>
+                <span class="spec-item">Caméra 360°</span>
+              </div>
+              <div class="vehicle-footer">
+                <div class="vehicle-price">
+                  <span class="price-amount">620 DH</span>
+                  <span class="price-period">par jour</span>
+                </div>
+                <a href="vehicle-details.html?id=3" class="btn btn-primary btn-sm">Réserver</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section" style="background-color: var(--color-surface); border-top: 1px solid var(--color-border);">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Comment ça marche ?</h2>
+            <p class="section-subtitle">Un parcours simple et sécurisé de la recherche à la restitution.</p>
+          </div>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-number">1</div>
+            <h3>Choisissez vos dates</h3>
+            <p>Indiquez votre période de location et filtrez selon vos critères (carburant, boîte, budget).</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">2</div>
+            <h3>Personnalisez votre réservation</h3>
+            <p>Ajoutez un GPS, un siège bébé ou une assurance tous risques avec calcul instantané du tarif.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">3</div>
+            <h3>Prenez la route</h3>
+            <p>Suivez le statut de votre dossier depuis votre espace client et récupérez votre véhicule en agence.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-logo">Auto<span>Loc</span></a>
+          <p>Plateforme de location de véhicules pour particuliers et professionnels. Flotte entretenue et service client disponible 7j/7.</p>
+        </div>
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="catalogue.html">Catalogue</a></li>
+            <li><a href="my-rentals.html">Mes locations</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Espace client</h4>
+          <ul>
+            <li><a href="login.html">Connexion</a></li>
+            <li><a href="register.html">Inscription</a></li>
+            <li><a href="admin-dashboard.html">Administration</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li>Marrakech — Guéliz</li>
+            <li>+212 5 24 00 00 00</li>
+            <li>contact@autoloc.ma</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 AutoLoc — Projet Location de Voitures.</span>
+        <span>HTML5 • CSS3 • PHP / MySQL</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

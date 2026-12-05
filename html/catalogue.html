@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catalogue des véhicules — AutoLoc</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/catalogue.css">
+  <script src="../js/main.js" defer></script>
+  <script src="../js/catalogue-filter.js" defer></script>
+</head>
+<body>
+  <header class="navbar" id="main-navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+        </span>
+        Auto<span>Loc</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="catalogue.html" class="active">Catalogue</a>
+        <a href="my-rentals.html">Mes locations</a>
+        <a href="admin-dashboard.html">Administration</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm">Connexion</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Créer un compte</a>
+      </div>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Ouvrir le menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <h1>Catalogue des véhicules</h1>
+      <p>Filtrez par dates, marque, catégorie, carburant ou tarif journalier pour trouver le véhicule disponible.</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="catalogue-layout">
+      <!-- Filters Sidebar -->
+      <aside class="filters-panel" aria-label="Filtres de recherche">
+        <div class="filters-header">
+          <h2>Filtres</h2>
+          <button type="reset" form="catalogue-filters-form" class="filters-reset" id="reset-filters-btn">Réinitialiser</button>
+        </div>
+
+        <form id="catalogue-filters-form" class="filters-form">
+          <div class="form-group">
+            <label for="filter-start" class="form-label">Date de départ</label>
+            <input type="date" id="filter-start" name="start_date" class="form-control">
+          </div>
+
+          <div class="form-group">
+            <label for="filter-end" class="form-label">Date de retour</label>
+            <input type="date" id="filter-end" name="end_date" class="form-control">
+          </div>
+
+          <div class="form-group">
+            <label for="filter-category" class="form-label">Catégorie</label>
+            <select id="filter-category" name="category" class="form-control">
+              <option value="">Toutes</option>
+              <option value="economique">Économique</option>
+              <option value="berline">Berline</option>
+              <option value="suv">SUV</option>
+              <option value="utilitaire">Utilitaire</option>
+              <option value="luxe">Luxe</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="filter-brand" class="form-label">Marque</label>
+            <select id="filter-brand" name="brand" class="form-control">
+              <option value="">Toutes</option>
+              <option value="renault">Renault</option>
+              <option value="dacia">Dacia</option>
+              <option value="peugeot">Peugeot</option>
+              <option value="toyota">Toyota</option>
+              <option value="mercedes">Mercedes-Benz</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="filter-fuel" class="form-label">Carburant</label>
+            <select id="filter-fuel" name="fuel_type" class="form-control">
+              <option value="">Tous</option>
+              <option value="essence">Essence</option>
+              <option value="diesel">Diesel</option>
+              <option value="hybride">Hybride</option>
+              <option value="electrique">Électrique</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="filter-transmission" class="form-label">Boîte de vitesses</label>
+            <select id="filter-transmission" name="transmission" class="form-control">
+              <option value="">Toutes</option>
+              <option value="manuelle">Manuelle</option>
+              <option value="automatique">Automatique</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="filter-max-price" class="form-label">Prix max / jour (DH)</label>
+            <input type="number" id="filter-max-price" name="max_price" class="form-control" placeholder="Ex: 600" min="100" step="50">
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Appliquer les filtres</button>
+        </form>
+      </aside>
+
+      <!-- Results Area -->
+      <section aria-label="Liste des véhicules">
+        <div class="catalogue-toolbar">
+          <p class="results-count"><strong id="vehicles-count">6</strong> véhicules disponibles</p>
+          <select id="sort-vehicles" class="form-control sort-select" aria-label="Trier par">
+            <option value="price_asc">Prix : croissant</option>
+            <option value="price_desc">Prix : décroissant</option>
+            <option value="year_desc">Année : plus récente</option>
+          </select>
+        </div>
+
+        <div class="vehicles-grid" id="vehicles-grid">
+          <article class="vehicle-card">
+            <div class="vehicle-thumb">
+              <span class="vehicle-category-tag">Économique</span>
+              <span class="badge badge-success">Disponible</span>
+              <div class="vehicle-thumb-placeholder">
+                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+                <span>Renault Clio 5</span>
+              </div>
+            </div>
+            <div class="vehicle-body">
+              <h3 class="vehicle-title">Renault Clio 5</h3>
+              <p class="vehicle-brand">Renault • 2024</p>
+              <div class="vehicle-specs">
+                <span class="spec-item">Diesel</span>
+                <span class="spec-item">Manuelle</span>
+                <span class="spec-item">5 places</span>
+                <span class="spec-item">24 000 km</span>
+              </div>
+              <div class="vehicle-footer">
+                <div class="vehicle-price">
+                  <span class="price-amount">280 DH</span>
+                  <span class="price-period">par jour</span>
+                </div>
+                <a href="vehicle-details.html?id=1" class="btn btn-primary btn-sm">Détails &amp; Réserver</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="vehicle-card">
+            <div class="vehicle-thumb">
+              <span class="vehicle-category-tag">SUV</span>
+              <span class="badge badge-success">Disponible</span>
+              <div class="vehicle-thumb-placeholder">
+                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+                <span>Dacia Duster</span>
+              </div>
+            </div>
+            <div class="vehicle-body">
+              <h3 class="vehicle-title">Dacia Duster</h3>
+              <p class="vehicle-brand">Dacia • 2024</p>
+              <div class="vehicle-specs">
+                <span class="spec-item">Diesel</span>
+                <span class="spec-item">Automatique</span>
+                <span class="spec-item">5 places</span>
+                <span class="spec-item">18 500 km</span>
+              </div>
+              <div class="vehicle-footer">
+                <div class="vehicle-price">
+                  <span class="price-amount">450 DH</span>
+                  <span class="price-period">par jour</span>
+                </div>
+                <a href="vehicle-details.html?id=2" class="btn btn-primary btn-sm">Détails &amp; Réserver</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="vehicle-card">
+            <div class="vehicle-thumb">
+              <span class="vehicle-category-tag">Berline</span>
+              <span class="badge badge-success">Disponible</span>
+              <div class="vehicle-thumb-placeholder">
+                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+                <span>Peugeot 508</span>
+              </div>
+            </div>
+            <div class="vehicle-body">
+              <h3 class="vehicle-title">Peugeot 508</h3>
+              <p class="vehicle-brand">Peugeot • 2025</p>
+              <div class="vehicle-specs">
+                <span class="spec-item">Hybride</span>
+                <span class="spec-item">Automatique</span>
+                <span class="spec-item">5 places</span>
+                <span class="spec-item">11 200 km</span>
+              </div>
+              <div class="vehicle-footer">
+                <div class="vehicle-price">
+                  <span class="price-amount">620 DH</span>
+                  <span class="price-period">par jour</span>
+                </div>
+                <a href="vehicle-details.html?id=3" class="btn btn-primary btn-sm">Détails &amp; Réserver</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="vehicle-card">
+            <div class="vehicle-thumb">
+              <span class="vehicle-category-tag">Économique</span>
+              <span class="badge badge-info">Loué</span>
+              <div class="vehicle-thumb-placeholder">
+                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+                <span>Toyota Yaris</span>
+              </div>
+            </div>
+            <div class="vehicle-body">
+              <h3 class="vehicle-title">Toyota Yaris Hybride</h3>
+              <p class="vehicle-brand">Toyota • 2024</p>
+              <div class="vehicle-specs">
+                <span class="spec-item">Hybride</span>
+                <span class="spec-item">Automatique</span>
+                <span class="spec-item">5 places</span>
+                <span class="spec-item">15 400 km</span>
+              </div>
+              <div class="vehicle-footer">
+                <div class="vehicle-price">
+                  <span class="price-amount">340 DH</span>
+                  <span class="price-period">par jour</span>
+                </div>
+                <a href="vehicle-details.html?id=4" class="btn btn-outline btn-sm">Voir fiche</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="vehicle-card">
+            <div class="vehicle-thumb">
+              <span class="vehicle-category-tag">Utilitaire</span>
+              <span class="badge badge-success">Disponible</span>
+              <div class="vehicle-thumb-placeholder">
+                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+                <span>Renault Kangoo</span>
+              </div>
+            </div>
+            <div class="vehicle-body">
+              <h3 class="vehicle-title">Renault Kangoo Express</h3>
+              <p class="vehicle-brand">Renault • 2023</p>
+              <div class="vehicle-specs">
+                <span class="spec-item">Diesel</span>
+                <span class="spec-item">Manuelle</span>
+                <span class="spec-item">2 places</span>
+                <span class="spec-item">42 000 km</span>
+              </div>
+              <div class="vehicle-footer">
+                <div class="vehicle-price">
+                  <span class="price-amount">480 DH</span>
+                  <span class="price-period">par jour</span>
+                </div>
+                <a href="vehicle-details.html?id=5" class="btn btn-primary btn-sm">Détails &amp; Réserver</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="vehicle-card">
+            <div class="vehicle-thumb">
+              <span class="vehicle-category-tag">Luxe</span>
+              <span class="badge badge-success">Disponible</span>
+              <div class="vehicle-thumb-placeholder">
+                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+                <span>Mercedes Classe C</span>
+              </div>
+            </div>
+            <div class="vehicle-body">
+              <h3 class="vehicle-title">Mercedes-Benz Classe C</h3>
+              <p class="vehicle-brand">Mercedes-Benz • 2025</p>
+              <div class="vehicle-specs">
+                <span class="spec-item">Essence</span>
+                <span class="spec-item">Automatique</span>
+                <span class="spec-item">5 places</span>
+                <span class="spec-item">8 900 km</span>
+              </div>
+              <div class="vehicle-footer">
+                <div class="vehicle-price">
+                  <span class="price-amount">1 050 DH</span>
+                  <span class="price-period">par jour</span>
+                </div>
+                <a href="vehicle-details.html?id=6" class="btn btn-primary btn-sm">Détails &amp; Réserver</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <nav class="pagination" aria-label="Pagination du catalogue">
+          <a href="#" class="page-link active">1</a>
+          <a href="#" class="page-link">2</a>
+          <a href="#" class="page-link">3</a>
+          <a href="#" class="page-link" aria-label="Page suivante">&rarr;</a>
+        </nav>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <span>&copy; 2026 AutoLoc — Tous droits réservés.</span>
+        <span>Marrakech • Casablanca • Rabat</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
