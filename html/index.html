@@ -17,35 +17,88 @@
         Auto<span>Loc</span>
       </a>
 
-      <nav class="nav-links" aria-label="Navigation principale">
-        <a href="index.html" class="active">Accueil</a>
-        <a href="catalogue.html">Catalogue</a>
-        <a href="my-rentals.html">Mes locations</a>
-        <a href="admin-dashboard.html">Devenir propriétaire</a>
-      </nav>
+      <input type="checkbox" id="nav-toggle-check" class="nav-toggle-check" aria-hidden="true">
+      <label for="nav-toggle-check" class="nav-toggle" id="nav-toggle" aria-label="Ouvrir le menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </label>
 
-      <div class="nav-actions">
-        <a href="login.html" class="btn btn-outline btn-sm">Connexion</a>
-        <a href="register.html" class="btn btn-primary btn-sm">Créer un compte</a>
+      <div class="nav-menu">
+        <nav class="nav-links" aria-label="Navigation principale">
+          <a href="index.html" class="active">Accueil</a>
+          <a href="catalogue.html">Catalogue</a>
+          <a href="my-rentals.html">Mes locations</a>
+          <a href="admin-dashboard.html">Devenir propriétaire</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="login.html" class="btn btn-outline btn-sm">Connexion</a>
+          <a href="register.html" class="btn btn-primary btn-sm">Créer un compte</a>
+        </div>
       </div>
-
-      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Ouvrir le menu">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-      </button>
     </div>
   </header>
 
   <main>
     <!-- Hero -->
     <section class="hero">
-      <div class="container">
+      <div class="container hero-grid">
         <div class="hero-content">
-          <span class="hero-badge">Location entre particuliers • Marrakech, Casablanca &amp; Rabat</span>
-          <h1>Louez une voiture ou rentabilisez la vôtre</h1>
-          <p>Réservez des véhicules vérifiés auprès d'autres membres ou publiez vos propres voitures pour gérer vos réservations en toute simplicité.</p>
-          <div style="display: flex; gap: 0.85rem; flex-wrap: wrap;">
-            <a href="catalogue.html" class="btn btn-primary btn-lg">Explorer le catalogue</a>
-            <a href="admin-dashboard.html" class="btn btn-outline btn-lg" style="color: #ffffff; border-color: rgba(255,255,255,0.35);">Gérer mes voitures</a>
+          <span class="hero-badge">
+            <span class="hero-badge-dot" aria-hidden="true"></span>
+            Location entre particuliers • Marrakech, Casablanca &amp; Rabat
+          </span>
+          <h1>Louez une voiture ou <span class="text-gradient">rentabilisez la vôtre</span></h1>
+          <p class="hero-lead">Réservez des véhicules vérifiés auprès d'autres membres en quelques clics ou publiez vos propres voitures pour gérer vos réservations en toute simplicité.</p>
+
+          <div class="hero-cta-group">
+            <a href="catalogue.html" class="btn btn-primary btn-lg">
+              Explorer le catalogue
+              <svg class="icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="admin-dashboard.html" class="btn btn-glass btn-lg">Gérer mes voitures</a>
+          </div>
+
+          <div class="hero-trust-row">
+            <div class="hero-stat">
+              <strong>100%</strong>
+              <span>Véhicules vérifiés</span>
+            </div>
+            <div class="hero-stat">
+              <strong>250 DH</strong>
+              <span>Tarif dès / jour</span>
+            </div>
+            <div class="hero-stat">
+              <strong>4.9 / 5</strong>
+              <span>Satisfaction membres</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-showcase">
+          <div class="hero-card">
+            <div class="hero-card-visual">
+              <svg width="168" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
+                <circle cx="7" cy="17" r="2"/>
+                <circle cx="17" cy="17" r="2"/>
+              </svg>
+            </div>
+            <div class="hero-card-meta">
+              <div>
+                <div class="hero-card-title">Mercedes-Benz Classe C</div>
+                <div class="hero-card-sub">2025 • Automatique • Par Amine</div>
+              </div>
+              <div class="hero-card-price">
+                <strong>1 050 DH</strong>
+                <span>par jour</span>
+              </div>
+            </div>
+            <a href="vehicle-details.html?id=6" class="hero-floating-chip">
+              <span>Voir la disponibilité immédiate</span>
+              <span class="badge badge-success badge-dot">Disponible</span>
+            </a>
           </div>
         </div>
       </div>
@@ -74,7 +127,10 @@
               <option value="luxe">Luxe</option>
             </select>
           </div>
-          <button type="submit" class="btn btn-primary btn-block">Rechercher</button>
+          <button type="submit" class="btn btn-primary btn-lg">
+            Rechercher
+            <svg class="icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </button>
         </form>
       </section>
     </div>
@@ -84,10 +140,11 @@
       <div class="container">
         <div class="section-header">
           <div>
+            <span class="section-eyebrow">Flotte variée</span>
             <h2 class="section-title">Nos catégories de véhicules</h2>
             <p class="section-subtitle">Trouvez le gabarit adapté à votre trajet et à votre budget.</p>
           </div>
-          <a href="catalogue.html" class="btn btn-outline btn-sm">Voir tout</a>
+          <a href="catalogue.html" class="btn btn-outline btn-sm">Voir tout le catalogue</a>
         </div>
 
         <div class="categories-grid">
@@ -131,10 +188,11 @@
     </section>
 
     <!-- How it works -->
-    <section class="section" style="background-color: var(--color-surface); border-top: 1px solid var(--color-border);">
+    <section class="section section-surface">
       <div class="container">
         <div class="section-header">
           <div>
+            <span class="section-eyebrow">Comment ça marche</span>
             <h2 class="section-title">Un compte, deux possibilités</h2>
             <p class="section-subtitle">Chaque membre peut louer les voitures des autres et gérer ses propres véhicules.</p>
           </div>
@@ -158,6 +216,57 @@
         </div>
       </div>
     </section>
+
+    <!-- Interactive FAQ Accordion -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Questions fréquentes</span>
+            <h2 class="section-title">Tout savoir avant de réserver</h2>
+            <p class="section-subtitle">Cliquez sur une question pour afficher les détails pratiques.</p>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              Comment fonctionne la caution lors d'une réservation ?
+              <span class="faq-chevron" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </summary>
+            <div class="faq-body">
+              Une caution remboursable (indiquée sur chaque fiche véhicule) garantit le bon déroulement de la location. Elle est restituée intégralement après vérification du véhicule lors du retour.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              Puis-je devenir propriétaire avec mon compte client existant ?
+              <span class="faq-chevron" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </summary>
+            <div class="faq-body">
+              Oui. Rendez-vous simplement dans l'espace <strong>Devenir propriétaire</strong> depuis la barre de navigation ou votre tableau client pour publier votre premier véhicule.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              Quelles options puis-je ajouter à ma location ?
+              <span class="faq-chevron" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </summary>
+            <div class="faq-body">
+              Sur chaque fiche véhicule, vous pouvez ajouter le GPS Navigation, un siège bébé, un conducteur additionnel ou l'assurance tous risques avant de confirmer la réservation.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -165,7 +274,7 @@
       <div class="footer-grid">
         <div>
           <a href="index.html" class="brand-logo">Auto<span>Loc</span></a>
-          <p>Plateforme de location de véhicules entre particuliers. Louez en toute confiance ou gérez votre propre flotte.</p>
+          <p class="footer-desc">Plateforme de location de véhicules entre particuliers. Louez en toute confiance ou gérez votre propre flotte.</p>
         </div>
         <div>
           <h4>Navigation</h4>

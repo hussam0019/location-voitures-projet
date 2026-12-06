@@ -16,25 +16,33 @@
         Auto<span>Loc</span>
       </a>
 
-      <nav class="nav-links" aria-label="Navigation principale">
-        <a href="index.html">Accueil</a>
-        <a href="catalogue.html">Catalogue</a>
-        <a href="my-rentals.html">Mes locations</a>
-      </nav>
+      <input type="checkbox" id="nav-toggle-check" class="nav-toggle-check" aria-hidden="true">
+      <label for="nav-toggle-check" class="nav-toggle" id="nav-toggle" aria-label="Ouvrir le menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </label>
 
-      <div class="nav-actions">
-        <a href="login.html" class="btn btn-outline btn-sm">Connexion</a>
+      <div class="nav-menu">
+        <nav class="nav-links" aria-label="Navigation principale">
+          <a href="index.html">Accueil</a>
+          <a href="catalogue.html">Catalogue</a>
+          <a href="my-rentals.html">Mes locations</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="login.html" class="btn btn-outline btn-sm">Connexion</a>
+        </div>
       </div>
-
-      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Ouvrir le menu">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-      </button>
     </div>
   </header>
 
   <main class="auth-wrapper">
-    <section class="auth-card" style="max-width: 520px;" aria-label="Formulaire d'inscription">
+    <section class="auth-card auth-card-wide" aria-label="Formulaire d'inscription">
       <div class="auth-header">
+        <div class="auth-icon-badge" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+        </div>
         <h1>Créer un compte client</h1>
         <p>Inscrivez-vous en tant que client. Vous pourrez activer le mode propriétaire plus tard si vous souhaitez louer vos voitures.</p>
       </div>
@@ -42,35 +50,53 @@
       <form action="../php/auth/register.php" method="POST" class="auth-form">
         <div class="form-group">
           <label for="reg-name" class="form-label">Nom complet</label>
-          <input type="text" id="reg-name" name="name" class="form-control" placeholder="Ex : Amine El Mansouri" required autocomplete="name">
+          <div class="input-icon-wrap">
+            <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <input type="text" id="reg-name" name="name" class="form-control" placeholder="Ex : Amine El Mansouri" required autocomplete="name">
+          </div>
         </div>
 
         <div class="form-group">
           <label for="reg-email" class="form-label">Adresse email</label>
-          <input type="email" id="reg-email" name="email" class="form-control" placeholder="exemple@email.com" required autocomplete="email">
+          <div class="input-icon-wrap">
+            <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <input type="email" id="reg-email" name="email" class="form-control" placeholder="exemple@email.com" required autocomplete="email">
+          </div>
         </div>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+        <div class="form-row-2">
           <div class="form-group">
             <label for="reg-phone" class="form-label">Téléphone</label>
-            <input type="tel" id="reg-phone" name="phone" class="form-control" placeholder="+212 6 00 00 00 00" required autocomplete="tel">
+            <div class="input-icon-wrap">
+              <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <input type="tel" id="reg-phone" name="phone" class="form-control" placeholder="+212 6 00 00 00 00" required autocomplete="tel">
+            </div>
           </div>
 
           <div class="form-group">
             <label for="reg-license" class="form-label">N° Permis de conduire</label>
-            <input type="text" id="reg-license" name="driving_license_number" class="form-control" placeholder="Ex : 12/345678" required>
+            <div class="input-icon-wrap">
+              <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              <input type="text" id="reg-license" name="driving_license_number" class="form-control" placeholder="Ex : 12/345678" required>
+            </div>
           </div>
         </div>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+        <div class="form-row-2">
           <div class="form-group">
             <label for="reg-password" class="form-label">Mot de passe</label>
-            <input type="password" id="reg-password" name="password" class="form-control" placeholder="8 caractères min." minlength="8" required autocomplete="new-password">
+            <div class="input-icon-wrap">
+              <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <input type="password" id="reg-password" name="password" class="form-control" placeholder="8 caractères min." minlength="8" required autocomplete="new-password">
+            </div>
           </div>
 
           <div class="form-group">
             <label for="reg-password-confirm" class="form-label">Confirmer</label>
-            <input type="password" id="reg-password-confirm" name="password_confirm" class="form-control" placeholder="••••••••" minlength="8" required autocomplete="new-password">
+            <div class="input-icon-wrap">
+              <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <input type="password" id="reg-password-confirm" name="password_confirm" class="form-control" placeholder="••••••••" minlength="8" required autocomplete="new-password">
+            </div>
           </div>
         </div>
 
@@ -79,7 +105,10 @@
           J'accepte les conditions générales de location.
         </label>
 
-        <button type="submit" class="btn btn-primary btn-block btn-lg">Créer mon compte</button>
+        <button type="submit" class="btn btn-primary btn-block btn-lg">
+          Créer mon compte
+          <svg class="icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
       </form>
 
       <div class="auth-footer">
@@ -88,9 +117,9 @@
     </section>
   </main>
 
-  <footer class="footer">
+  <footer class="footer footer-compact">
     <div class="container">
-      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+      <div class="footer-bottom">
         <span>&copy; 2026 AutoLoc — Tous droits réservés.</span>
         <span>Données chiffrées et protégées</span>
       </div>

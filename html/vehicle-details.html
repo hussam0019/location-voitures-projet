@@ -17,21 +17,26 @@
         Auto<span>Loc</span>
       </a>
 
-      <nav class="nav-links" aria-label="Navigation principale">
-        <a href="index.html">Accueil</a>
-        <a href="catalogue.html" class="active">Catalogue</a>
-        <a href="my-rentals.html">Mes locations</a>
-        <a href="admin-dashboard.html">Devenir propriétaire</a>
-      </nav>
+      <input type="checkbox" id="nav-toggle-check" class="nav-toggle-check" aria-hidden="true">
+      <label for="nav-toggle-check" class="nav-toggle" id="nav-toggle" aria-label="Ouvrir le menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </label>
 
-      <div class="nav-actions">
-        <a href="login.html" class="btn btn-outline btn-sm">Connexion</a>
-        <a href="register.html" class="btn btn-primary btn-sm">Créer un compte</a>
+      <div class="nav-menu">
+        <nav class="nav-links" aria-label="Navigation principale">
+          <a href="index.html">Accueil</a>
+          <a href="catalogue.html" class="active">Catalogue</a>
+          <a href="my-rentals.html">Mes locations</a>
+          <a href="admin-dashboard.html">Devenir propriétaire</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="login.html" class="btn btn-outline btn-sm">Connexion</a>
+          <a href="register.html" class="btn btn-primary btn-sm">Créer un compte</a>
+        </div>
       </div>
-
-      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Ouvrir le menu">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-      </button>
     </div>
   </header>
 
@@ -47,25 +52,72 @@
     <div id="booking-error" class="alert alert-danger" role="alert" style="display: none;"></div>
 
     <div class="details-layout">
-      <!-- Left Column: Gallery, Specs, Reviews -->
+      <!-- Left Column: Interactive Gallery, Specs, Reviews -->
       <div>
         <div class="details-gallery">
-          <div class="details-main-img">
-            <div class="vehicle-thumb-placeholder">
-              <svg width="88" height="88" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
-              <span id="vehicle-img-label">Photo principale du véhicule</span>
+          <input type="radio" name="vehicle-gallery" id="gal-1" class="sr-radio" checked>
+          <input type="radio" name="vehicle-gallery" id="gal-2" class="sr-radio">
+          <input type="radio" name="vehicle-gallery" id="gal-3" class="sr-radio">
+          <input type="radio" name="vehicle-gallery" id="gal-4" class="sr-radio">
+
+          <div class="gallery-stage">
+            <div class="gallery-slide" data-slide="1">
+              <span class="gallery-slide-tag">Vue extérieure</span>
+              <svg width="112" height="112" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+              <strong id="vehicle-img-label">Photo principale du véhicule</strong>
+              <p class="gallery-slide-caption">Carrosserie vérifiée, entretien récent et nettoyage complet avant chaque remise des clés.</p>
             </div>
+
+            <div class="gallery-slide" data-slide="2">
+              <span class="gallery-slide-tag">Poste de conduite</span>
+              <svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v7"/><path d="M4.2 15.5l6.1-3.5"/><path d="M19.8 15.5l-6.1-3.5"/></svg>
+              <strong>Habitacle &amp; Multimédia</strong>
+              <p class="gallery-slide-caption">Écran tactile compatible Apple CarPlay / Android Auto, climatisation régulée et régulateur de vitesse.</p>
+            </div>
+
+            <div class="gallery-slide" data-slide="3">
+              <span class="gallery-slide-tag">Coffre &amp; Confort</span>
+              <svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg>
+              <strong>Volume de chargement 391 L</strong>
+              <p class="gallery-slide-caption">Banquette arrière rabattable 2/3 - 1/3 idéale pour les bagages ou déplacements professionnels.</p>
+            </div>
+
+            <div class="gallery-slide" data-slide="4">
+              <span class="gallery-slide-tag">Sécurité</span>
+              <svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              <strong>Contrôle technique &amp; Aides</strong>
+              <p class="gallery-slide-caption">Aide au stationnement, ABS, ESP, airbags frontaux et latéraux contrôlés avant chaque location.</p>
+            </div>
+          </div>
+
+          <div class="gallery-thumbs" role="group" aria-label="Choisir une vue du véhicule">
+            <label for="gal-1" class="gallery-thumb">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+              Extérieur
+            </label>
+            <label for="gal-2" class="gallery-thumb">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/></svg>
+              Cockpit
+            </label>
+            <label for="gal-3" class="gallery-thumb">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              Coffre
+            </label>
+            <label for="gal-4" class="gallery-thumb">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Sécurité
+            </label>
           </div>
         </div>
 
         <div class="card">
           <div class="card-body">
-            <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;">
+            <div class="details-header-row">
               <div>
                 <h1 id="vehicle-title">Renault Clio 5</h1>
-                <p class="vehicle-brand" id="vehicle-subtitle" style="margin-bottom: 0;">Renault • Économique • Propriétaire : Amine</p>
+                <p class="vehicle-brand" id="vehicle-subtitle">Renault • Économique • Propriétaire : Amine</p>
               </div>
-              <span class="badge badge-success" id="vehicle-status">Disponible</span>
+              <span class="badge badge-success badge-dot" id="vehicle-status">Disponible</span>
             </div>
 
             <div class="details-specs-grid">
@@ -100,17 +152,20 @@
         <!-- Client Reviews -->
         <section class="card reviews-section" aria-label="Avis clients">
           <div class="card-body">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+            <div class="reviews-header">
               <h2>Avis des locataires</h2>
-              <span class="review-stars">★ 4.8 / 5</span>
+              <span class="badge badge-warning">★ 4.8 / 5</span>
             </div>
             <div id="reviews-list">
               <div class="review-item">
                 <div class="review-header">
-                  <strong>Salma B.</strong>
+                  <div class="review-author">
+                    <span class="review-avatar">SB</span>
+                    <strong>Salma B.</strong>
+                  </div>
                   <span class="review-stars">★★★★★</span>
                 </div>
-                <p style="color: var(--color-text-secondary); font-size: 0.9375rem;">Voiture très propre, propriétaire ponctuel et prise en charge rapide.</p>
+                <p class="review-text">Voiture très propre, propriétaire ponctuel et prise en charge rapide.</p>
               </div>
             </div>
           </div>
@@ -130,45 +185,45 @@
         <form action="../php/rentals/create.php" method="POST" id="booking-form">
           <input type="hidden" name="vehicle_id" id="booking-vehicle-id" value="1">
 
-          <div class="form-group" style="margin-bottom: 1rem;">
+          <div class="form-group booking-form-row">
             <label for="start_date" class="form-label">Date de début</label>
             <input type="date" id="start_date" name="start_date" class="form-control" required>
           </div>
 
-          <div class="form-group" style="margin-bottom: 1rem;">
+          <div class="form-group booking-form-row">
             <label for="end_date" class="form-label">Date de fin</label>
             <input type="date" id="end_date" name="end_date" class="form-control" required>
           </div>
 
-          <p class="form-label" style="margin-top: 1.15rem;">Options facultatives</p>
+          <p class="form-label">Options facultatives</p>
           <div class="booking-options">
             <label class="option-row">
               <span class="form-check">
                 <input type="checkbox" name="options[]" value="gps" data-option-price="40">
                 GPS Navigation
               </span>
-              <span>+40 DH / j</span>
+              <span class="option-price-tag">+40 DH / j</span>
             </label>
             <label class="option-row">
               <span class="form-check">
                 <input type="checkbox" name="options[]" value="baby_seat" data-option-price="35">
                 Siège bébé
               </span>
-              <span>+35 DH / j</span>
+              <span class="option-price-tag">+35 DH / j</span>
             </label>
             <label class="option-row">
               <span class="form-check">
                 <input type="checkbox" name="options[]" value="extra_driver" data-option-price="50">
                 Conducteur additionnel
               </span>
-              <span>+50 DH / j</span>
+              <span class="option-price-tag">+50 DH / j</span>
             </label>
             <label class="option-row">
               <span class="form-check">
                 <input type="checkbox" name="options[]" value="full_insurance" data-option-price="90">
                 Assurance tous risques
               </span>
-              <span>+90 DH / j</span>
+              <span class="option-price-tag">+90 DH / j</span>
             </label>
           </div>
 
@@ -195,18 +250,19 @@
             </div>
           </div>
 
-          <button type="submit" class="btn btn-primary btn-lg btn-block" id="submit-booking-btn">Confirmer la réservation</button>
-          <p style="font-size: 0.8rem; color: var(--color-text-muted); text-align: center; margin-top: 0.75rem;">
-            Vous ne pouvez pas réserver votre propre véhicule.
-          </p>
+          <button type="submit" class="btn btn-primary btn-lg btn-block" id="submit-booking-btn">
+            Confirmer la réservation
+            <svg class="icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+          <p class="booking-note">Vous ne pouvez pas réserver votre propre véhicule.</p>
         </form>
       </aside>
     </div>
   </main>
 
-  <footer class="footer">
+  <footer class="footer footer-compact">
     <div class="container">
-      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+      <div class="footer-bottom">
         <span>&copy; 2026 AutoLoc — Tous droits réservés.</span>
         <span>Marrakech • Casablanca • Rabat</span>
       </div>

@@ -18,17 +18,38 @@
         Auto<span>Loc</span>
       </a>
 
-      <nav class="admin-nav" aria-label="Menu propriétaire">
-        <a href="#kpis" class="active">Tableau de bord</a>
-        <a href="#rentals-section">Demandes reçues</a>
-        <a href="#vehicles-section">Mes voitures</a>
-        <a href="#add-vehicle-section">Ajouter une voiture</a>
-        <a href="catalogue.html">Louer une voiture</a>
-        <a href="my-rentals.html">Mes locations</a>
-      </nav>
+      <div>
+        <div class="admin-nav-label">Gestion flotte</div>
+        <nav class="admin-nav" aria-label="Menu propriétaire">
+          <a href="#kpis" class="active">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+            Tableau de bord
+          </a>
+          <a href="#rentals-section">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Demandes reçues
+          </a>
+          <a href="#vehicles-section">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+            Mes voitures
+          </a>
+          <a href="#add-vehicle-section">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            Ajouter une voiture
+          </a>
+          <a href="catalogue.html">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            Louer une voiture
+          </a>
+          <a href="my-rentals.html">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Mes locations
+          </a>
+        </nav>
+      </div>
 
       <div class="admin-sidebar-footer">
-        <a href="../php/auth/logout.php" class="btn btn-outline btn-sm btn-block" style="color: #ffffff; border-color: rgba(255,255,255,0.25);">Déconnexion</a>
+        <a href="../php/auth/logout.php" class="btn btn-outline btn-sm btn-block btn-sidebar-logout">Déconnexion</a>
       </div>
     </aside>
 
@@ -36,10 +57,10 @@
     <div class="admin-main">
       <header class="admin-topbar">
         <h1>Gestion de mes voitures</h1>
-        <div style="display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap;">
+        <div class="admin-topbar-actions">
           <a href="catalogue.html" class="btn btn-outline btn-sm">Passer en mode Client</a>
           <div class="admin-user-pill">
-            <span class="badge badge-info">Mode Propriétaire</span>
+            <span class="badge badge-info badge-dot">Mode Propriétaire</span>
             <span>Amine El Mansouri</span>
           </div>
         </div>
@@ -49,24 +70,59 @@
         <!-- KPI Cards -->
         <section class="kpi-grid" id="kpis" aria-label="Indicateurs de mes voitures">
           <div class="kpi-card">
-            <div class="kpi-label">Revenus de mes voitures</div>
-            <div class="kpi-value">8 450 DH</div>
+            <div class="kpi-top">
+              <div>
+                <div class="kpi-label">Revenus de mes voitures</div>
+                <div class="kpi-value">8 450 DH</div>
+              </div>
+              <div class="kpi-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </div>
+            </div>
             <div class="kpi-trend">+14% ce mois-ci</div>
+            <div class="kpi-progress"><div class="kpi-progress-bar" style="width: 78%;"></div></div>
           </div>
+
           <div class="kpi-card">
-            <div class="kpi-label">Demandes en attente</div>
-            <div class="kpi-value">2</div>
+            <div class="kpi-top">
+              <div>
+                <div class="kpi-label">Demandes en attente</div>
+                <div class="kpi-value">2</div>
+              </div>
+              <div class="kpi-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+            </div>
             <div class="kpi-trend">À valider ou refuser</div>
+            <div class="kpi-progress"><div class="kpi-progress-bar" style="width: 45%;"></div></div>
           </div>
+
           <div class="kpi-card">
-            <div class="kpi-label">Mes voitures publiées</div>
-            <div class="kpi-value">3</div>
+            <div class="kpi-top">
+              <div>
+                <div class="kpi-label">Mes voitures publiées</div>
+                <div class="kpi-value">3</div>
+              </div>
+              <div class="kpi-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+              </div>
+            </div>
             <div class="kpi-trend">Visibles dans le catalogue</div>
+            <div class="kpi-progress"><div class="kpi-progress-bar" style="width: 100%;"></div></div>
           </div>
+
           <div class="kpi-card">
-            <div class="kpi-label">Locations actives</div>
-            <div class="kpi-value">1</div>
+            <div class="kpi-top">
+              <div>
+                <div class="kpi-label">Locations actives</div>
+                <div class="kpi-value">1</div>
+              </div>
+              <div class="kpi-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              </div>
+            </div>
             <div class="kpi-trend">Actuellement sur la route</div>
+            <div class="kpi-progress"><div class="kpi-progress-bar" style="width: 34%;"></div></div>
           </div>
         </section>
 
@@ -74,8 +130,21 @@
         <section class="admin-panel" id="rentals-section">
           <div class="admin-panel-header">
             <h2>Demandes reçues sur mes voitures</h2>
-            <span class="badge badge-warning">Actions rapides</span>
+            <span class="badge badge-warning badge-dot">Actions rapides</span>
           </div>
+
+          <input type="radio" name="owner-req-filter" id="req-all" class="sr-radio" checked>
+          <input type="radio" name="owner-req-filter" id="req-pending" class="sr-radio">
+          <input type="radio" name="owner-req-filter" id="req-active" class="sr-radio">
+          <input type="radio" name="owner-req-filter" id="req-done" class="sr-radio">
+
+          <div class="admin-filter-tabs" role="group" aria-label="Filtrer les demandes">
+            <label for="req-all" class="admin-tab">Toutes (3)</label>
+            <label for="req-pending" class="admin-tab">En attente</label>
+            <label for="req-active" class="admin-tab">En cours</label>
+            <label for="req-done" class="admin-tab">Terminées</label>
+          </div>
+
           <div class="table-responsive">
             <table class="data-table">
               <thead>
@@ -90,13 +159,13 @@
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td>#1045</td>
+                <tr data-status="pending">
+                  <td><strong>#1045</strong></td>
                   <td>Karim Benali</td>
                   <td>Renault Clio 5</td>
                   <td>10/12 &rarr; 14/12</td>
-                  <td>1 120 DH</td>
-                  <td><span class="badge badge-warning">En attente</span></td>
+                  <td><strong>1 120 DH</strong></td>
+                  <td><span class="badge badge-warning badge-dot">En attente</span></td>
                   <td>
                     <div class="action-group">
                       <button type="button" class="btn btn-primary btn-sm">Valider</button>
@@ -104,28 +173,28 @@
                     </div>
                   </td>
                 </tr>
-                <tr>
-                  <td>#1042</td>
+                <tr data-status="active">
+                  <td><strong>#1042</strong></td>
                   <td>Salma Berrada</td>
                   <td>Toyota Yaris Hybride</td>
                   <td>05/12 &rarr; 09/12</td>
-                  <td>1 360 DH</td>
-                  <td><span class="badge badge-info">En cours</span></td>
+                  <td><strong>1 360 DH</strong></td>
+                  <td><span class="badge badge-info badge-dot">En cours</span></td>
                   <td>
                     <div class="action-group">
                       <button type="button" class="btn btn-outline btn-sm">Clôturer</button>
                     </div>
                   </td>
                 </tr>
-                <tr>
-                  <td>#1039</td>
+                <tr data-status="done">
+                  <td><strong>#1039</strong></td>
                   <td>Youssef El Amrani</td>
                   <td>Mercedes-Benz Classe C</td>
                   <td>01/12 &rarr; 04/12</td>
-                  <td>3 150 DH</td>
+                  <td><strong>3 150 DH</strong></td>
                   <td><span class="badge badge-success">Terminée</span></td>
                   <td>
-                    <span style="font-size: 0.85rem; color: var(--color-text-muted);">Archivée</span>
+                    <span class="muted-note">Archivée</span>
                   </td>
                 </tr>
               </tbody>
@@ -153,11 +222,11 @@
               </thead>
               <tbody>
                 <tr>
-                  <td>12345-A-26</td>
+                  <td><code>12345-A-26</code></td>
                   <td><strong>Renault Clio 5</strong> (2024)</td>
                   <td>Économique</td>
-                  <td>280 DH</td>
-                  <td><span class="badge badge-success">Disponible</span></td>
+                  <td><strong>280 DH</strong></td>
+                  <td><span class="badge badge-success badge-dot">Disponible</span></td>
                   <td>
                     <div class="action-group">
                       <button type="button" class="btn btn-outline btn-sm">Modifier</button>
@@ -166,11 +235,11 @@
                   </td>
                 </tr>
                 <tr>
-                  <td>77889-E-26</td>
+                  <td><code>77889-E-26</code></td>
                   <td><strong>Toyota Yaris Hybride</strong> (2024)</td>
                   <td>Économique</td>
-                  <td>340 DH</td>
-                  <td><span class="badge badge-info">Loué</span></td>
+                  <td><strong>340 DH</strong></td>
+                  <td><span class="badge badge-info badge-dot">Loué</span></td>
                   <td>
                     <div class="action-group">
                       <button type="button" class="btn btn-outline btn-sm">Modifier</button>
@@ -179,11 +248,11 @@
                   </td>
                 </tr>
                 <tr>
-                  <td>99001-K-26</td>
+                  <td><code>99001-K-26</code></td>
                   <td><strong>Mercedes-Benz Classe C</strong> (2025)</td>
                   <td>Luxe</td>
-                  <td>1 050 DH</td>
-                  <td><span class="badge badge-success">Disponible</span></td>
+                  <td><strong>1 050 DH</strong></td>
+                  <td><span class="badge badge-success badge-dot">Disponible</span></td>
                   <td>
                     <div class="action-group">
                       <button type="button" class="btn btn-outline btn-sm">Modifier</button>
@@ -200,6 +269,7 @@
         <section class="admin-panel" id="add-vehicle-section">
           <div class="admin-panel-header">
             <h2>Ajouter une de mes voitures</h2>
+            <span class="muted-note">Publication immédiate dans le catalogue</span>
           </div>
           <form action="../php/admin/vehicles-crud.php" method="POST" class="admin-form-grid">
             <input type="hidden" name="action" value="create">
@@ -269,8 +339,11 @@
               <input type="number" id="v-seats" name="seats_count" class="form-control" value="5" min="2" max="9" required>
             </div>
 
-            <div style="grid-column: 1 / -1; display: flex; justify-content: flex-end;">
-              <button type="submit" class="btn btn-primary">Publier ma voiture</button>
+            <div class="admin-form-actions">
+              <button type="submit" class="btn btn-primary btn-lg">
+                Publier ma voiture
+                <svg class="icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
             </div>
           </form>
         </section>
