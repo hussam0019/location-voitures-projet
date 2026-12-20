@@ -2,6 +2,9 @@
 
 namespace Database\Factories;
 
+use App\Models\Agency;
+use App\Models\Brand;
+use App\Models\Category;
 use App\Models\Vehicle;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -10,6 +13,109 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class VehicleFactory extends Factory
 {
+    public const CATALOG = [
+        [
+            'model' => 'Clio 5',
+            'brand' => 'Renault',
+            'category' => 'economique',
+            'price' => 280,
+            'fuel_type' => 'diesel',
+            'transmission' => 'manual',
+            'seats_count' => 5,
+            'image_url' => 'images/clio-5.jpg',
+        ],
+        [
+            'model' => 'Sandero',
+            'brand' => 'Dacia',
+            'category' => 'economique',
+            'price' => 250,
+            'fuel_type' => 'petrol',
+            'transmission' => 'manual',
+            'seats_count' => 5,
+            'image_url' => 'images/dacia-sandero.jpg',
+        ],
+        [
+            'model' => '208',
+            'brand' => 'Peugeot',
+            'category' => 'economique',
+            'price' => 300,
+            'fuel_type' => 'petrol',
+            'transmission' => 'manual',
+            'seats_count' => 5,
+            'image_url' => 'images/peugeot-208.jpg',
+        ],
+        [
+            'model' => 'Yaris',
+            'brand' => 'Toyota',
+            'category' => 'economique',
+            'price' => 320,
+            'fuel_type' => 'hybrid',
+            'transmission' => 'automatic',
+            'seats_count' => 5,
+            'image_url' => 'images/toyota-yaris.jpg',
+        ],
+        [
+            'model' => '508',
+            'brand' => 'Peugeot',
+            'category' => 'berline',
+            'price' => 580,
+            'fuel_type' => 'hybrid',
+            'transmission' => 'automatic',
+            'seats_count' => 5,
+            'image_url' => 'images/peugeot-508.jpg',
+        ],
+        [
+            'model' => 'Duster',
+            'brand' => 'Dacia',
+            'category' => 'suv',
+            'price' => 450,
+            'fuel_type' => 'diesel',
+            'transmission' => 'manual',
+            'seats_count' => 5,
+            'image_url' => 'images/dacia-duster.jpg',
+        ],
+        [
+            'model' => 'Kangoo',
+            'brand' => 'Renault',
+            'category' => 'utilitaire',
+            'price' => 480,
+            'fuel_type' => 'diesel',
+            'transmission' => 'manual',
+            'seats_count' => 2,
+            'image_url' => 'images/kangoo.jpg',
+        ],
+        [
+            'model' => 'Classe C',
+            'brand' => 'Mercedes-Benz',
+            'category' => 'luxe',
+            'price' => 1050,
+            'fuel_type' => 'petrol',
+            'transmission' => 'automatic',
+            'seats_count' => 5,
+            'image_url' => 'images/mercedes-c.jpg',
+        ],
+        [
+            'model' => 'Classe E',
+            'brand' => 'Mercedes-Benz',
+            'category' => 'luxe',
+            'price' => 1350,
+            'fuel_type' => 'diesel',
+            'transmission' => 'automatic',
+            'seats_count' => 5,
+            'image_url' => 'images/mercedes-e.jpg',
+        ],
+        [
+            'model' => 'Série 5',
+            'brand' => 'BMW',
+            'category' => 'luxe',
+            'price' => 1290,
+            'fuel_type' => 'diesel',
+            'transmission' => 'automatic',
+            'seats_count' => 5,
+            'image_url' => 'images/bmw-5.jpg',
+        ],
+    ];
+
     /**
      * Define the model's default state.
      *
@@ -17,31 +123,32 @@ class VehicleFactory extends Factory
      */
     public function definition(): array
     {
-        $catalog = [
-            ['model' => 'Clio 5', 'image_url' => 'images/clio-5.jpg'],
-            ['model' => 'Duster', 'image_url' => 'images/dacia-duster.jpg'],
-            ['model' => 'Kangoo', 'image_url' => 'images/kangoo.jpg'],
-            ['model' => 'Classe C', 'image_url' => 'images/mercedes-c.jpg'],
-            ['model' => '508', 'image_url' => 'images/peugeot-508.jpg'],
-            ['model' => 'Yaris', 'image_url' => 'images/toyota-yaris.jpg'],
-        ];
+        $choice = fake()->randomElement(self::CATALOG);
 
-        $choice = fake()->randomElement($catalog);
+        return $this->attributesFor($choice);
+    }
 
+    public function fromCatalog(array $choice): static
+    {
+        return $this->state(fn () => $this->attributesFor($choice));
+    }
+
+    private function attributesFor(array $choice): array
+    {
         return [
-            'category_id' => \App\Models\Category::inRandomOrder()->value('id'),
-            'brand_id' => \App\Models\Brand::inRandomOrder()->value('id'),
-            'agency_id' => \App\Models\Agency::inRandomOrder()->value('id'),
+            'category_id' => Category::where('slug', $choice['category'])->value('id'),
+            'brand_id' => Brand::where('name', $choice['brand'])->value('id'),
+            'agency_id' => Agency::inRandomOrder()->value('id'),
             'model' => $choice['model'],
             'registration_plate' => fake()->unique()->numerify('#####') . '-A-' . fake()->numberBetween(1, 80),
-            'year' => fake()->numberBetween(2019, 2026),
+            'year' => fake()->numberBetween(2020, 2026),
             'color' => fake()->randomElement(['Blanc', 'Noir', 'Gris', 'Bleu', 'Rouge']),
-            'daily_price' => fake()->randomElement([250, 320, 420, 550, 750, 1050]),
-            'fuel_type' => fake()->randomElement(['petrol', 'diesel', 'electric', 'hybrid']),
-            'transmission' => fake()->randomElement(['manual', 'automatic']),
-            'seats_count' => fake()->randomElement([4, 5, 7]),
-            'mileage' => fake()->numberBetween(5000, 120000),
-            'status' => fake()->randomElement(['available', 'available', 'rented', 'maintenance']),
+            'daily_price' => $choice['price'],
+            'fuel_type' => $choice['fuel_type'],
+            'transmission' => $choice['transmission'],
+            'seats_count' => $choice['seats_count'],
+            'mileage' => fake()->numberBetween(5000, 90000),
+            'status' => fake()->randomElement(['available', 'available', 'rented']),
             'description' => fake()->sentence(12),
             'image_url' => $choice['image_url'],
         ];
