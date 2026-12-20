@@ -6,6 +6,7 @@
   <title>Espace propriétaire — AutoLoc</title>
   <link rel="stylesheet" href="{{ asset('css/style.css') }}">
   <link rel="stylesheet" href="{{ asset('css/catalogue.css') }}">
+  <script src="{{ asset('js/admin.js') }}" defer></script>
 </head>
 <body>
   <header class="navbar" id="main-navbar">

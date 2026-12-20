@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Inscription client — AutoLoc</title>
   <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+  <script src="{{ asset('js/main.js') }}" defer></script>
 </head>
 <body>
   <header class="navbar" id="main-navbar">
