@@ -22,6 +22,7 @@
           <a href="{{ route('home') }}">Accueil</a>
           <a href="{{ route('catalogue') }}">Catalogue</a>
           <a href="{{ route('rentals.index') }}" class="active">Mes locations</a>
+          <a href="{{ route('owner.dashboard') }}">Mes voitures</a>
         </nav>
 
         <div class="nav-actions">

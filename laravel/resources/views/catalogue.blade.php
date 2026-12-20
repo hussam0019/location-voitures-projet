@@ -30,6 +30,7 @@
           <a href="{{ route('catalogue') }}" class="active">Catalogue</a>
           @auth
             <a href="{{ route('rentals.index') }}">Mes locations</a>
+            <a href="{{ route('owner.dashboard') }}">Mes voitures</a>
           @endauth
         </nav>
 
@@ -164,10 +165,14 @@
                     <span class="badge badge-info badge-dot">{{ ucfirst($vehicle->status) }}</span>
                   @endif
                 </div>
-                <div class="vehicle-thumb-placeholder">
-                  <svg width="78" height="78" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
-                  <span>{{ $vehicle->model }}</span>
-                </div>
+                @if ($vehicle->image_url)
+                  <img src="{{ asset($vehicle->image_url) }}" alt="{{ $vehicle->brand?->name }} {{ $vehicle->model }}" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                @else
+                  <div class="vehicle-thumb-placeholder">
+                    <svg width="78" height="78" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+                    <span>{{ $vehicle->model }}</span>
+                  </div>
+                @endif
               </div>
 
               <div class="vehicle-body">

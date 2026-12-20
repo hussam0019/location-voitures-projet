@@ -31,6 +31,7 @@
           <a href="{{ route('catalogue') }}" class="active">Catalogue</a>
           @auth
             <a href="{{ route('rentals.index') }}">Mes locations</a>
+            <a href="{{ route('owner.dashboard') }}">Mes voitures</a>
           @endauth
         </nav>
 
@@ -65,6 +66,12 @@
 
     <div class="details-layout">
       <div>
+        @if ($vehicle->image_url)
+          <div class="card" style="overflow: hidden; margin-bottom: 1.5rem;">
+            <img src="{{ asset($vehicle->image_url) }}" alt="{{ $vehicle->brand?->name }} {{ $vehicle->model }}" style="width: 100%; max-height: 420px; object-fit: cover; display: block;">
+          </div>
+        @endif
+
         <div class="card">
           <div class="card-body">
             <div class="details-header-row">
