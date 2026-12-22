@@ -1,8 +1,70 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Confirm before deleting a vehicle (forms with @method('DELETE'))
+  // 1. Validate the add-vehicle form before submitting
+  const addVehicleForm = document.querySelector('form[action*="/owner/vehicles"]');
+  if (addVehicleForm) {
+    addVehicleForm.addEventListener('submit', (e) => {
+      const modelInput = document.getElementById('v-model');
+      const plateInput = document.getElementById('v-plate');
+      const yearInput = document.getElementById('v-year');
+      const priceInput = document.getElementById('v-price');
+      const seatsInput = document.getElementById('v-seats');
+      const mileageInput = document.getElementById('v-mileage');
+
+      const model = modelInput ? modelInput.value.trim() : '';
+      const plate = plateInput ? plateInput.value.trim() : '';
+      const year = yearInput ? Number(yearInput.value) : 0;
+      const price = priceInput ? Number(priceInput.value) : 0;
+      const seats = seatsInput ? Number(seatsInput.value) : 0;
+      const mileage = mileageInput ? Number(mileageInput.value) : 0;
+
+      if (!model) {
+        e.preventDefault();
+        alert('Veuillez renseigner le modèle du véhicule.');
+        modelInput?.focus();
+        return;
+      }
+
+      if (!plate) {
+        e.preventDefault();
+        alert('Veuillez renseigner l’immatriculation du véhicule.');
+        plateInput?.focus();
+        return;
+      }
+
+      if (year < 1990 || year > 2027) {
+        e.preventDefault();
+        alert('Veuillez saisir une année comprise entre 1990 et 2027.');
+        yearInput?.focus();
+        return;
+      }
+
+      if (!price || price < 100) {
+        e.preventDefault();
+        alert('Le tarif journalier doit être d’au moins 100 DH.');
+        priceInput?.focus();
+        return;
+      }
+
+      if (seats < 1 || seats > 15) {
+        e.preventDefault();
+        alert('Le nombre de places doit être compris entre 1 et 15.');
+        seatsInput?.focus();
+        return;
+      }
+
+      if (mileage < 0) {
+        e.preventDefault();
+        alert('Le kilométrage ne peut pas être négatif.');
+        mileageInput?.focus();
+      }
+    });
+  }
+
+  // 2. Confirm before deleting a vehicle (forms with @method('DELETE'))
   const deleteInputs = document.querySelectorAll('form input[name="_method"][value="DELETE"]');
   deleteInputs.forEach((input) => {
     const form = input.closest('form');
+    if (!form) return;
     form.addEventListener('submit', (e) => {
       if (!confirm('Supprimer définitivement ce véhicule ?')) {
         e.preventDefault();
@@ -10,10 +72,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 2. Confirm before refusing a booking request
+  // 3. Confirm before refusing a booking request
   const refuseInputs = document.querySelectorAll('form input[name="status"][value="cancelled"]');
   refuseInputs.forEach((input) => {
     const form = input.closest('form');
+    if (!form) return;
     form.addEventListener('submit', (e) => {
       if (!confirm('Voulez-vous vraiment refuser cette demande de réservation ?')) {
         e.preventDefault();
@@ -21,7 +84,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 3. Auto-hide success alert after 4 seconds
+  // 4. Auto-hide success alert after 4 seconds
   const successAlert = document.querySelector('.alert-success');
   if (successAlert) {
     setTimeout(() => {

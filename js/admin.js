@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!btn) return;
 
       const row = btn.closest('tr');
+      if (!row || !row.children[5]) return;
       const statusCell = row.children[5]; // 6th column: Statut
       const action = btn.textContent.trim();
 
@@ -39,6 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const action = btn.textContent.trim();
       const row = btn.closest('tr');
+      if (!row || !row.children[1]) return;
 
       if (action === 'Supprimer') {
         const model = row.children[1].textContent.trim();
@@ -49,16 +51,53 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3. Add-vehicle form: basic validation
+  // 3. Add-vehicle form: complete validation with focus
   if (addVehicleForm) {
     addVehicleForm.addEventListener('submit', (e) => {
-      const model = document.getElementById('v-model').value.trim();
-      const plate = document.getElementById('v-plate').value.trim();
-      const price = Number(document.getElementById('v-price').value);
+      const modelInput = document.getElementById('v-model');
+      const plateInput = document.getElementById('v-plate');
+      const yearInput = document.getElementById('v-year');
+      const priceInput = document.getElementById('v-price');
+      const seatsInput = document.getElementById('v-seats');
 
-      if (!model || !plate || price < 100) {
+      const model = modelInput ? modelInput.value.trim() : '';
+      const plate = plateInput ? plateInput.value.trim() : '';
+      const year = yearInput ? Number(yearInput.value) : 0;
+      const price = priceInput ? Number(priceInput.value) : 0;
+      const seats = seatsInput ? Number(seatsInput.value) : 0;
+
+      if (!model) {
         e.preventDefault();
-        alert('Veuillez renseigner le modèle, l’immatriculation et un tarif d’au moins 100 DH.');
+        alert('Veuillez renseigner le modèle du véhicule.');
+        modelInput?.focus();
+        return;
+      }
+
+      if (!plate) {
+        e.preventDefault();
+        alert('Veuillez renseigner l’immatriculation du véhicule.');
+        plateInput?.focus();
+        return;
+      }
+
+      if (year < 2015 || year > 2027) {
+        e.preventDefault();
+        alert('Veuillez saisir une année comprise entre 2015 et 2027.');
+        yearInput?.focus();
+        return;
+      }
+
+      if (!price || price < 100) {
+        e.preventDefault();
+        alert('Le tarif journalier doit être d’au moins 100 DH.');
+        priceInput?.focus();
+        return;
+      }
+
+      if (seats < 2 || seats > 9) {
+        e.preventDefault();
+        alert('Le nombre de places doit être compris entre 2 et 9.');
+        seatsInput?.focus();
       }
     });
   }

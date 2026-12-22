@@ -8,4 +8,14 @@ document.addEventListener('DOMContentLoaded', () => {
       form.submit();
     });
   });
+
+  const maxPriceInput = document.getElementById('filter-max-price');
+  if (maxPriceInput) {
+    maxPriceInput.addEventListener('change', () => {
+      if (maxPriceInput.value && Number(maxPriceInput.value) < 0) {
+        maxPriceInput.value = '';
+      }
+      form.submit();
+    });
+  }
 });

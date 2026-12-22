@@ -6,7 +6,7 @@
   <title>{{ $vehicle->brand?->name }} {{ $vehicle->model }} — AutoLoc</title>
   <link rel="stylesheet" href="{{ asset('css/style.css') }}">
   <link rel="stylesheet" href="{{ asset('css/catalogue.css') }}">
-  <script src="{{ asset('js/booking-calculator.js') }}" defer></script>
+  <script src="{{ asset('js/booking-calculator.js') }}?v={{ filemtime(public_path('js/booking-calculator.js')) }}" defer></script>
 </head>
 <body>
   <header class="navbar" id="main-navbar">
@@ -163,6 +163,8 @@
 
         <form action="{{ route('rentals.store', $vehicle->id) }}" method="POST" id="booking-form">
           @csrf
+
+          <div id="booking-error" class="alert alert-danger" role="alert" style="display: none; margin-bottom: 0.75rem;"></div>
 
           <div class="form-group booking-form-row">
             <label for="start_date" class="form-label">Date de début</label>
