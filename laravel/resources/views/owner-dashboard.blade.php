@@ -6,7 +6,7 @@
   <title>Espace propriétaire — AutoLoc</title>
   <link rel="stylesheet" href="{{ asset('css/style.css') }}">
   <link rel="stylesheet" href="{{ asset('css/catalogue.css') }}">
-  <script src="{{ asset('js/admin.js') }}" defer></script>
+  <script src="{{ asset('js/admin.js') }}?v={{ filemtime(public_path('js/admin.js')) }}" defer></script>
 </head>
 <body>
   <header class="navbar" id="main-navbar">
@@ -91,7 +91,7 @@
       <div class="card" style="margin-bottom: 2rem;">
         <div class="card-body">
           <h2 style="margin-bottom: 1rem;">Ajouter un véhicule</h2>
-          <form action="{{ route('owner.vehicles.store') }}" method="POST">
+          <form action="{{ route('owner.vehicles.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
             <div class="form-row-2" style="margin-bottom: 1rem;">
               <div class="form-group">
@@ -167,6 +167,12 @@
             <div class="form-group" style="margin-bottom: 1rem;">
               <label for="v-desc" class="form-label">Description (optionnel)</label>
               <input type="text" id="v-desc" name="description" value="{{ old('description') }}" class="form-control" placeholder="État, équipements...">
+            </div>
+
+            <div class="form-group" style="margin-bottom: 1rem;">
+              <label for="v-image" class="form-label">Photo du véhicule (optionnel — JPG, PNG ou WEBP, max 4 Mo)</label>
+              <input type="file" id="v-image" name="image" class="form-control" accept="image/jpeg,image/png,image/webp">
+              <img id="v-image-preview" alt="Aperçu du véhicule" style="display: none; margin-top: 0.75rem; max-width: 260px; max-height: 160px; object-fit: cover; border-radius: 8px; border: 1px solid #e2e8f0;">
             </div>
 
             <button type="submit" class="btn btn-primary">Publier le véhicule</button>

@@ -75,11 +75,23 @@ class OwnerController extends Controller
             'seats_count' => ['required', 'integer', 'min:1', 'max:15'],
             'mileage' => ['required', 'integer', 'min:0'],
             'description' => ['nullable', 'string'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
         ]);
+
+        $imageUrl = null;
+        if ($request->hasFile('image')) {
+            $file = $request->file('image');
+            $filename = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+            $file->move(public_path('images/vehicles'), $filename);
+            $imageUrl = 'images/vehicles/' . $filename;
+        }
+
+        unset($data['image']);
 
         Vehicle::create($data + [
             'agency_id' => $agency->id,
             'status' => 'available',
+            'image_url' => $imageUrl,
         ]);
 
         return redirect()->route('owner.dashboard')->with('success', 'Véhicule ajouté avec succès.');
@@ -94,6 +106,13 @@ class OwnerController extends Controller
             return back()->withErrors([
                 'vehicle' => 'Impossible de supprimer un véhicule lié à des réservations.',
             ]);
+        }
+
+        if ($vehicle->image_url && str_starts_with($vehicle->image_url, 'images/vehicles/')) {
+            $imagePath = public_path($vehicle->image_url);
+            if (is_file($imagePath)) {
+                @unlink($imagePath);
+            }
         }
 
         $vehicle->delete();

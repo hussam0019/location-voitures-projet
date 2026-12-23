@@ -1,5 +1,35 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Validate the add-vehicle form before submitting
+  // 1. Live preview for the vehicle photo input
+  const imageInput = document.getElementById('v-image');
+  const imagePreview = document.getElementById('v-image-preview');
+
+  if (imageInput && imagePreview) {
+    imageInput.addEventListener('change', () => {
+      const file = imageInput.files && imageInput.files[0];
+      if (!file) {
+        imagePreview.style.display = 'none';
+        imagePreview.removeAttribute('src');
+        return;
+      }
+
+      if (file.size > 4 * 1024 * 1024) {
+        alert('L’image ne doit pas dépasser 4 Mo.');
+        imageInput.value = '';
+        imagePreview.style.display = 'none';
+        imagePreview.removeAttribute('src');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        imagePreview.src = ev.target.result;
+        imagePreview.style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // 2. Validate the add-vehicle form before submitting
   const addVehicleForm = document.querySelector('form[action*="/owner/vehicles"]');
   if (addVehicleForm) {
     addVehicleForm.addEventListener('submit', (e) => {
@@ -60,7 +90,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 2. Confirm before deleting a vehicle (forms with @method('DELETE'))
+  // 3. Confirm before deleting a vehicle (forms with @method('DELETE'))
   const deleteInputs = document.querySelectorAll('form input[name="_method"][value="DELETE"]');
   deleteInputs.forEach((input) => {
     const form = input.closest('form');
@@ -72,7 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 3. Confirm before refusing a booking request
+  // 4. Confirm before refusing a booking request
   const refuseInputs = document.querySelectorAll('form input[name="status"][value="cancelled"]');
   refuseInputs.forEach((input) => {
     const form = input.closest('form');
@@ -84,7 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 4. Auto-hide success alert after 4 seconds
+  // 5. Auto-hide success alert after 4 seconds
   const successAlert = document.querySelector('.alert-success');
   if (successAlert) {
     setTimeout(() => {

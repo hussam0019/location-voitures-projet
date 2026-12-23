@@ -213,14 +213,22 @@
           </div>
 
           @auth
-            <button type="submit" class="btn btn-primary btn-lg btn-block">
-              Confirmer la réservation
-              <svg class="icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </button>
+            @if (Auth::id() === $vehicle->agency?->owner_id)
+              <div class="alert alert-info" role="alert" style="margin-bottom: 0.75rem;">
+                C'est votre véhicule. Vous ne pouvez pas le réserver.
+              </div>
+              <a href="{{ route('owner.dashboard') }}" class="btn btn-outline btn-lg btn-block">
+                Gérer mes véhicules
+              </a>
+            @else
+              <button type="submit" class="btn btn-primary btn-lg btn-block">
+                Confirmer la réservation
+                <svg class="icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            @endif
           @else
             <a href="{{ route('login') }}" class="btn btn-primary btn-lg btn-block">Connectez-vous pour réserver</a>
           @endauth
-          <p class="booking-note">Vous ne pouvez pas réserver votre propre véhicule.</p>
         </form>
       </aside>
     </div>
