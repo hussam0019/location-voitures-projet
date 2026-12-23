@@ -18,6 +18,10 @@ class AuthController extends Controller
         $credentials = $request->validate([
             'email' => ['required', 'email'],
             'password' => ['required'],
+        ], [
+            'email.required' => 'L’adresse email est obligatoire.',
+            'email.email' => 'L’adresse email n’est pas valide.',
+            'password.required' => 'Le mot de passe est obligatoire.',
         ]);
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
@@ -40,10 +44,22 @@ class AuthController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:150'],
             'email' => ['required', 'email', 'unique:users,email'],
-            'phone' => ['required', 'string', 'max:30'],
+            'phone' => ['required', 'digits:10'],
             'driving_license_number' => ['required', 'string', 'max:50'],
             'password' => ['required', 'min:8', 'confirmed'], // checks password_confirmation
             'terms' => ['accepted'],
+        ], [
+            'name.required' => 'Le nom complet est obligatoire.',
+            'email.required' => 'L’adresse email est obligatoire.',
+            'email.email' => 'L’adresse email n’est pas valide.',
+            'email.unique' => 'Cette adresse email est déjà utilisée.',
+            'phone.required' => 'Le numéro de téléphone est obligatoire.',
+            'phone.digits' => 'Le numéro de téléphone doit contenir exactement 10 chiffres.',
+            'driving_license_number.required' => 'Le numéro de permis est obligatoire.',
+            'password.required' => 'Le mot de passe est obligatoire.',
+            'password.min' => 'Le mot de passe doit contenir au moins 8 caractères.',
+            'password.confirmed' => 'Les mots de passe ne correspondent pas.',
+            'terms.accepted' => 'Vous devez accepter les conditions générales.',
         ]);
 
         // password is auto-hashed by User::casts()

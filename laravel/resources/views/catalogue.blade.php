@@ -160,10 +160,31 @@
             <article class="vehicle-card">
               <div class="vehicle-thumb">
                 <div class="vehicle-thumb-actions">
+                  @php
+                    $vehicleStatusLabel = match ($vehicle->status) {
+                      'available' => 'Disponible',
+                      'rented' => 'Loué',
+                      'maintenance' => 'Maintenance',
+                      'unavailable' => 'Indisponible',
+                      default => ucfirst($vehicle->status),
+                    };
+                    $fuelLabel = match ($vehicle->fuel_type) {
+                      'petrol' => 'Essence',
+                      'diesel' => 'Diesel',
+                      'hybrid' => 'Hybride',
+                      'electric' => 'Électrique',
+                      default => ucfirst($vehicle->fuel_type),
+                    };
+                    $transLabel = match ($vehicle->transmission) {
+                      'manual' => 'Manuelle',
+                      'automatic' => 'Automatique',
+                      default => ucfirst($vehicle->transmission),
+                    };
+                  @endphp
                   @if ($vehicle->status === 'available')
-                    <span class="badge badge-success badge-dot">Disponible</span>
+                    <span class="badge badge-success badge-dot">{{ $vehicleStatusLabel }}</span>
                   @else
-                    <span class="badge badge-info badge-dot">{{ ucfirst($vehicle->status) }}</span>
+                    <span class="badge badge-info badge-dot">{{ $vehicleStatusLabel }}</span>
                   @endif
                 </div>
                 @if ($vehicle->image_url)
@@ -185,8 +206,8 @@
                   @endif
                 </p>
                 <div class="vehicle-specs">
-                  <span class="spec-item">{{ ucfirst($vehicle->fuel_type) }}</span>
-                  <span class="spec-item">{{ ucfirst($vehicle->transmission) }}</span>
+                  <span class="spec-item">{{ $fuelLabel }}</span>
+                  <span class="spec-item">{{ $transLabel }}</span>
                   <span class="spec-item">{{ $vehicle->seats_count }} places</span>
                   <span class="spec-item">{{ number_format($vehicle->mileage, 0, ',', ' ') }} km</span>
                 </div>

@@ -55,8 +55,18 @@
                 Du {{ $rental->start_date->format('d/m/Y') }} au {{ $rental->end_date->format('d/m/Y') }}
               </p>
             </div>
+            @php
+              $rentalStatusLabel = match ($rental->status) {
+                'pending' => 'En attente',
+                'confirmed' => 'Confirmée',
+                'active' => 'En cours',
+                'completed' => 'Terminée',
+                'cancelled' => 'Annulée',
+                default => ucfirst($rental->status),
+              };
+            @endphp
             <span class="badge {{ $rental->status === 'confirmed' || $rental->status === 'completed' ? 'badge-success' : 'badge-info' }} badge-dot">
-              {{ ucfirst($rental->status) }}
+              {{ $rentalStatusLabel }}
             </span>
           </div>
 

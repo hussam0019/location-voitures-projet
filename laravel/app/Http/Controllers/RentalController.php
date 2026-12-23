@@ -38,6 +38,14 @@ class RentalController extends Controller
             'end_date' => ['required', 'date', 'after:start_date'],
             'options' => ['nullable', 'array'],
             'options.*' => ['integer', 'exists:options,id'],
+        ], [
+            'start_date.required' => 'La date de début est obligatoire.',
+            'start_date.date' => 'La date de début n’est pas valide.',
+            'start_date.after_or_equal' => 'La date de début ne peut pas être dans le passé.',
+            'end_date.required' => 'La date de fin est obligatoire.',
+            'end_date.date' => 'La date de fin n’est pas valide.',
+            'end_date.after' => 'La date de fin doit être après la date de début.',
+            'options.*.exists' => 'Une option sélectionnée n’est pas valide.',
         ]);
 
         $start = Carbon::parse($data['start_date']);

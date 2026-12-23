@@ -84,8 +84,29 @@
                   @endif
                 </p>
               </div>
+              @php
+                $vehicleStatusLabel = match ($vehicle->status) {
+                  'available' => 'Disponible',
+                  'rented' => 'Loué',
+                  'maintenance' => 'Maintenance',
+                  'unavailable' => 'Indisponible',
+                  default => ucfirst($vehicle->status),
+                };
+                $fuelLabel = match ($vehicle->fuel_type) {
+                  'petrol' => 'Essence',
+                  'diesel' => 'Diesel',
+                  'hybrid' => 'Hybride',
+                  'electric' => 'Électrique',
+                  default => ucfirst($vehicle->fuel_type),
+                };
+                $transLabel = match ($vehicle->transmission) {
+                  'manual' => 'Manuelle',
+                  'automatic' => 'Automatique',
+                  default => ucfirst($vehicle->transmission),
+                };
+              @endphp
               <span class="badge {{ $vehicle->status === 'available' ? 'badge-success' : 'badge-info' }} badge-dot">
-                {{ $vehicle->status === 'available' ? 'Disponible' : ucfirst($vehicle->status) }}
+                {{ $vehicleStatusLabel }}
               </span>
             </div>
 
@@ -96,11 +117,11 @@
             <div class="details-specs-grid">
               <div class="spec-box">
                 <div class="spec-box-label">Carburant</div>
-                <div class="spec-box-value">{{ ucfirst($vehicle->fuel_type) }}</div>
+                <div class="spec-box-value">{{ $fuelLabel }}</div>
               </div>
               <div class="spec-box">
                 <div class="spec-box-label">Transmission</div>
-                <div class="spec-box-value">{{ ucfirst($vehicle->transmission) }}</div>
+                <div class="spec-box-value">{{ $transLabel }}</div>
               </div>
               <div class="spec-box">
                 <div class="spec-box-label">Places</div>

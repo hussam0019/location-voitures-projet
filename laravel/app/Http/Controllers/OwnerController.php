@@ -43,8 +43,15 @@ class OwnerController extends Controller
             'name' => ['required', 'string', 'max:150'],
             'city' => ['required', 'string', 'max:100'],
             'address' => ['required', 'string', 'max:255'],
-            'phone' => ['required', 'string', 'max:30'],
+            'phone' => ['required', 'digits:10'],
             'email' => ['nullable', 'email', 'max:255'],
+        ], [
+            'name.required' => 'Le nom de l’agence est obligatoire.',
+            'city.required' => 'La ville est obligatoire.',
+            'address.required' => 'L’adresse est obligatoire.',
+            'phone.required' => 'Le numéro de téléphone est obligatoire.',
+            'phone.digits' => 'Le numéro de téléphone doit contenir exactement 10 chiffres.',
+            'email.email' => 'L’adresse email n’est pas valide.',
         ]);
 
         Agency::firstOrCreate(
@@ -76,6 +83,23 @@ class OwnerController extends Controller
             'mileage' => ['required', 'integer', 'min:0'],
             'description' => ['nullable', 'string'],
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+        ], [
+            'category_id.required' => 'La catégorie est obligatoire.',
+            'brand_id.required' => 'La marque est obligatoire.',
+            'model.required' => 'Le modèle est obligatoire.',
+            'registration_plate.required' => 'L’immatriculation est obligatoire.',
+            'registration_plate.unique' => 'Cette immatriculation est déjà enregistrée.',
+            'year.integer' => 'L’année doit être un nombre valide.',
+            'year.min' => 'L’année doit être au moins 1990.',
+            'year.max' => 'L’année ne peut pas dépasser 2027.',
+            'daily_price.numeric' => 'Le prix par jour doit être un nombre.',
+            'daily_price.min' => 'Le prix par jour ne peut pas être négatif.',
+            'seats_count.min' => 'Le nombre de places doit être d’au moins 1.',
+            'seats_count.max' => 'Le nombre de places ne peut pas dépasser 15.',
+            'mileage.min' => 'Le kilométrage ne peut pas être négatif.',
+            'image.image' => 'Le fichier doit être une image.',
+            'image.mimes' => 'Formats acceptés : JPG, JPEG, PNG ou WEBP.',
+            'image.max' => 'L’image ne doit pas dépasser 4 Mo.',
         ]);
 
         $imageUrl = null;

@@ -72,7 +72,7 @@
               </div>
               <div class="form-group">
                 <label for="agency-phone" class="form-label">Téléphone</label>
-                <input type="tel" id="agency-phone" name="phone" value="{{ old('phone', Auth::user()->phone) }}" class="form-control" placeholder="+212 6 00 00 00 00" required>
+                <input type="tel" id="agency-phone" name="phone" value="{{ old('phone', Auth::user()->phone) }}" class="form-control" placeholder="0600000000" pattern="[0-9]{10}" minlength="10" maxlength="10" inputmode="numeric" title="Le numéro doit contenir exactement 10 chiffres." required>
               </div>
             </div>
             <div class="form-group" style="margin-bottom: 1rem;">
@@ -213,8 +213,18 @@
                   Réf : {{ $rental->reference }} • Du {{ $rental->start_date->format('d/m/Y') }} au {{ $rental->end_date->format('d/m/Y') }} • {{ number_format($rental->total_price, 0, ',', ' ') }} DH
                 </p>
               </div>
+              @php
+                $rentalStatusLabel = match ($rental->status) {
+                  'pending' => 'En attente',
+                  'confirmed' => 'Confirmée',
+                  'active' => 'En cours',
+                  'completed' => 'Terminée',
+                  'cancelled' => 'Annulée',
+                  default => ucfirst($rental->status),
+                };
+              @endphp
               <span class="badge {{ $rental->status === 'confirmed' || $rental->status === 'completed' ? 'badge-success' : 'badge-info' }} badge-dot">
-                {{ ucfirst($rental->status) }}
+                {{ $rentalStatusLabel }}
               </span>
             </div>
 

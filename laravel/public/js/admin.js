@@ -1,4 +1,23 @@
 document.addEventListener('DOMContentLoaded', () => {
+  // 0. Enforce digits-only (max 10) on the owner agency phone input
+  const agencyPhone = document.getElementById('agency-phone');
+  if (agencyPhone) {
+    agencyPhone.addEventListener('input', () => {
+      agencyPhone.value = agencyPhone.value.replace(/\D/g, '').slice(0, 10);
+    });
+
+    const agencyForm = agencyPhone.closest('form');
+    if (agencyForm) {
+      agencyForm.addEventListener('submit', (e) => {
+        if (!/^\d{10}$/.test(agencyPhone.value)) {
+          e.preventDefault();
+          alert('Le numéro de téléphone doit contenir exactement 10 chiffres.');
+          agencyPhone.focus();
+        }
+      });
+    }
+  }
+
   // 1. Live preview for the vehicle photo input
   const imageInput = document.getElementById('v-image');
   const imagePreview = document.getElementById('v-image-preview');

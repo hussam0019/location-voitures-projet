@@ -149,7 +149,14 @@ class VehicleFactory extends Factory
             'seats_count' => $choice['seats_count'],
             'mileage' => fake()->numberBetween(5000, 90000),
             'status' => fake()->randomElement(['available', 'available', 'rented']),
-            'description' => fake()->sentence(12),
+            'description' => fake()->randomElement([
+                'Véhicule très propre et bien entretenu, idéal pour la ville comme pour les longs trajets.',
+                'Voiture confortable, économique en carburant et prête à prendre la route.',
+                'Entretien récent effectué, climatisation fonctionnelle et intérieur impeccable.',
+                'Parfait pour vos déplacements professionnels ou vos voyages en famille au Maroc.',
+                'Conduite agréable et fiable, remise des clés rapide et flexible.',
+                'Faible consommation, grand confort et contrôle technique à jour.',
+            ]),
             'image_url' => $choice['image_url'],
         ];
     }
