@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // Enforce digits-only (max 10) on the registration phone input
+  // Keep the registration phone field limited to digits only (max 10)
   const regPhone = document.getElementById('reg-phone');
   if (regPhone) {
     regPhone.addEventListener('input', () => {
@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Password confirmation & phone length check on the register page
+  // Validate 10-digit phone and matching passwords before submitting registration
   const regPassword = document.getElementById('reg-password');
   const regConfirm = document.getElementById('reg-password-confirm');
 

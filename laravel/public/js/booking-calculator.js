@@ -1,4 +1,5 @@
 function initBookingCalculator() {
+  // Grab the booking form, inputs, summary elements, and stop if not on this page
   const form = document.getElementById('booking-form');
   const startInput = document.getElementById('start_date');
   const endInput = document.getElementById('end_date');
@@ -15,6 +16,7 @@ function initBookingCalculator() {
 
   const dailyPrice = Number(String(dailyPriceEl.dataset.price || '0').replace(',', '.')) || 0;
 
+  // Date and currency formatting helpers (using local dates to avoid timezone shifts)
   function toISODate(date) {
     const y = date.getFullYear();
     const m = String(date.getMonth() + 1).padStart(2, '0');
@@ -38,6 +40,7 @@ function initBookingCalculator() {
     return `${Math.round(amount).toLocaleString('fr-FR')} DH`;
   }
 
+  // Helpers to show/hide errors and reset the price summary to 0
   function showError(message) {
     if (!errorBox) return;
     errorBox.textContent = message;
@@ -57,16 +60,15 @@ function initBookingCalculator() {
     if (summaryTotal) summaryTotal.textContent = '0 DH';
   }
 
+  // Block past dates and pre-fill today -> tomorrow when inputs are empty
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   const todayISO = toISODate(today);
   const tomorrowISO = toISODate(addDays(today, 1));
 
-  // Prevent selecting past dates
   startInput.min = todayISO;
   endInput.min = tomorrowISO;
 
-  // Pre-fill default dates (today -> tomorrow) if empty so total & options work immediately
   if (!startInput.value) {
     startInput.value = todayISO;
   }
@@ -75,6 +77,7 @@ function initBookingCalculator() {
     endInput.value = toISODate(addDays(startDate, 1));
   }
 
+  // Keep end date at least one day after the chosen start date
   function syncEndDateFromStart() {
     const startDate = parseLocalDate(startInput.value);
     if (!startDate) {
@@ -92,6 +95,7 @@ function initBookingCalculator() {
     }
   }
 
+  // Validate selected dates, calculate days + options, and update the total
   function updateSummary(autoAdjustEnd = false) {
     clearError();
 
@@ -150,6 +154,7 @@ function initBookingCalculator() {
     return true;
   }
 
+  // Recalculate live when dates or options change, and block invalid submits
   startInput.addEventListener('change', () => updateSummary(true));
   startInput.addEventListener('input', () => updateSummary(true));
   endInput.addEventListener('change', () => updateSummary(false));
@@ -174,6 +179,7 @@ function initBookingCalculator() {
   updateSummary(true);
 }
 
+// Run safely whether the DOM is still loading or already ready
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', initBookingCalculator);
 } else {

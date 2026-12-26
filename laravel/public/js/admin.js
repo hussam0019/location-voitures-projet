@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // 0. Enforce digits-only (max 10) on the owner agency phone input
+  // Keep agency phone to exactly 10 digits while typing and on submit
   const agencyPhone = document.getElementById('agency-phone');
   if (agencyPhone) {
     agencyPhone.addEventListener('input', () => {
@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // 1. Live preview for the vehicle photo input
+  // Show a live preview of the uploaded car photo and block files over 4 MB
   const imageInput = document.getElementById('v-image');
   const imagePreview = document.getElementById('v-image-preview');
 
@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 2. Validate the add-vehicle form before submitting
+  // Validate required car fields and numeric limits before adding a vehicle
   const addVehicleForm = document.querySelector('form[action*="/owner/vehicles"]');
   if (addVehicleForm) {
     addVehicleForm.addEventListener('submit', (e) => {
@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const year = yearInput ? Number(yearInput.value) : 0;
       const price = priceInput ? Number(priceInput.value) : 0;
       const seats = seatsInput ? Number(seatsInput.value) : 0;
-      const mileage = mileageInput ? Number(mileageInput.value) : 0;
+      const mileage = mileageInput ? Number(mileageInput.value) : 0
 
       if (!model) {
         e.preventDefault();
@@ -109,7 +109,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3. Confirm before deleting a vehicle (forms with @method('DELETE'))
+  // Ask confirmation before deleting a vehicle
   const deleteInputs = document.querySelectorAll('form input[name="_method"][value="DELETE"]');
   deleteInputs.forEach((input) => {
     const form = input.closest('form');
@@ -121,7 +121,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 4. Confirm before refusing a booking request
+  // Ask confirmation before refusing a rental request
   const refuseInputs = document.querySelectorAll('form input[name="status"][value="cancelled"]');
   refuseInputs.forEach((input) => {
     const form = input.closest('form');
@@ -133,7 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 5. Auto-hide success alert after 4 seconds
+  // Hide the green success banner automatically after 4 seconds
   const successAlert = document.querySelector('.alert-success');
   if (successAlert) {
     setTimeout(() => {
